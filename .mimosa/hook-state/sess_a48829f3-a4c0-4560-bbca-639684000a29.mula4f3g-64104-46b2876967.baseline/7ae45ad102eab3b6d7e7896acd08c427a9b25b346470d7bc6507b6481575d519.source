@@ -1,0 +1,21 @@
+{
+  "name": "digitalscopelab-tools",
+  "version": "0.13.0",
+  "private": true,
+  "description": "DigitalScope Tools——开发者效率工具箱（tools.digitalscopelab.com）：8 个纯浏览器本地执行工具，零 fetch/XHR，数据永不出本地",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "postinstall": "echo 'tools: no build scripts required'"
+  }
+}

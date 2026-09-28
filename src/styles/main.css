@@ -1,0 +1,63 @@
+/* DigitalScope Tools 全局样式（生态设计语言：灰阶 + 单强调色 + 1px 边框策略） */
+
+:root {
+  --bg: #fafbfd;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #1f2d3d;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent: #3563e9;
+  --accent-strong: #2456d6;
+  --accent-subtle: #f0f4ff;
+  --danger: #c0392b;
+  --danger-subtle: #fef3f2;
+  --success: #1f7a5c;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Inter',
+    -apple-system,
+    'PingFang SC',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+textarea,
+input,
+select {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
