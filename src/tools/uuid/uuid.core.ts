@@ -10,24 +10,22 @@ export interface UuidOptions {
   hyphens: boolean
 }
 
-/** RFC 9562 v7：48 位毫秒时间戳 + ver 7 + var 10 + 74 位随机 */
+/** RFC 9562 v7：48 位毫秒时间戳（bytes 0-5）+ ver 7（byte 6 高半字节）+ var 10x（byte 7 高 2 位）+ 62 位随机 */
 export function uuidV7(randomBytes: Uint8Array, timestampMs = Date.now()): string {
   if (randomBytes.length < 10) throw new Error('uuidV7 requires 10 random bytes')
   const ts = BigInt(timestampMs)
   const bytes = new Uint8Array(16)
-  // 时间戳高 32 位
   bytes[0] = Number((ts >> 40n) & 0xffn)
   bytes[1] = Number((ts >> 32n) & 0xffn)
-  // 时间戳低 16 位
   bytes[2] = Number((ts >> 24n) & 0xffn)
   bytes[3] = Number((ts >> 16n) & 0xffn)
-  // ver 7 + 时间戳最低 4 位
-  bytes[4] = (Number((ts >> 12n) & 0x0fn) << 4) | 0x07
+  bytes[4] = Number((ts >> 8n) & 0xffn)
   bytes[5] = Number(ts & 0xffn)
-  // var 10 + 14 位随机
-  bytes[6] = 0x30 | (randomBytes[6]! & 0x0f)
-  bytes[7] = randomBytes[7]!
-  for (let i = 8; i < 16; i += 1) bytes[i] = randomBytes[i]!
+  // ver 7（byte 6 高 4 位）+ 4 位随机
+  bytes[6] = 0x70 | (randomBytes[0]! & 0x0f)
+  // RFC 4122 变体 10x（byte 7 高 2 位）+ 6 位随机
+  bytes[7] = 0x80 | (randomBytes[1]! & 0x3f)
+  for (let i = 8; i < 16; i += 1) bytes[i] = randomBytes[i - 6]!
 
   const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`

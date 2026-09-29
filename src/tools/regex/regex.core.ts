@@ -54,7 +54,12 @@ export function testRegex(source: string, pattern: string, flags: string): Regex
   const safeFlags = sanitizeFlags(flags)
   const regex = buildPattern(pattern, safeFlags)
   if (regex === null) {
-    return { ok: false, matches: [], error: `invalid pattern or flags (/${pattern}/${safeFlags})`, truncated: false }
+    return {
+      ok: false,
+      matches: [],
+      error: `invalid pattern or flags (/${pattern}/${safeFlags})`,
+      truncated: false,
+    }
   }
   const boundedSource = source.length > MAX_INPUT_CHARS ? source.slice(0, MAX_INPUT_CHARS) : source
 

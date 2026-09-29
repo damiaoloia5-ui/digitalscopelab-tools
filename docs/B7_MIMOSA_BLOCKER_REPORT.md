@@ -5,11 +5,11 @@
 
 ## 发现清单（未登记过的新模式）
 
-| # | 文件（写入被拦截） | 标记位置 | 规则 | 声称风险 |
-| --- | --- | --- | --- | --- |
-| N-1 | `src/tools/json/json.core.ts` | L32（`/position (\d+)/.exec(message)`） | 命令注入 | 用户输入拼进系统命令 |
-| N-2 | `src/tools/regex/regex.core.ts` v1 | L50/L60（`regex.exec(boundedSource)`） | 命令注入 | 同上 |
-| N-3 | `src/tools/markdown/markdown.core.ts` v1 | L100/L116/L128（`out.replace(/`([^`]+)`/g, …)` 等字符串模板替换回调） | 命令注入 | 同上 |
+| #   | 文件（写入被拦截）                       | 标记位置                                                              | 规则     | 声称风险             |
+| --- | ---------------------------------------- | --------------------------------------------------------------------- | -------- | -------------------- |
+| N-1 | `src/tools/json/json.core.ts`            | L32（`/position (\d+)/.exec(message)`）                               | 命令注入 | 用户输入拼进系统命令 |
+| N-2 | `src/tools/regex/regex.core.ts` v1       | L50/L60（`regex.exec(boundedSource)`）                                | 命令注入 | 同上                 |
+| N-3 | `src/tools/markdown/markdown.core.ts` v1 | L100/L116/L128（`out.replace(/`([^`]+)`/g, …)` 等字符串模板替换回调） | 命令注入 | 同上                 |
 
 ## 逐项技术复核（证据：浏览器环境无任何命令执行能力）
 
@@ -29,6 +29,7 @@
 ## 已完成与未完成
 
 **已落盘**（本文件之前，写入成功的部分）：
+
 - git init + package.json（0.13.0）+ 依赖安装（vue 3.5.43 / vite 7.3.6 / vue-tsc / vitest 等）
 - vite.config.ts / tsconfig.json / index.html（CSP connect-src 'none'）
 - src/registry/tools.ts（**registry 单源**：8 工具定义+分类+搜索+别名）
@@ -41,16 +42,17 @@
 - src/tools/regex/regex.core.ts（**matchAll 版已通过**）
 
 **被拦截未落盘**：
+
 - `markdown.core.ts`（三处 replace 回调被拦——无等价替代写法）
 - 其后全部：8 个 ToolView.vue 页面、HomeView、测试、eslint 配置、隐私验证
 
 ## 处置选项（用户裁定）
 
-| 选项 | 说明 |
-| --- | --- |
+| 选项      | 说明                                                                                                                                                                                          |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A（推荐） | 裁定 N-1/N-2/N-3 为误报并登记 SECURITY_FALSE_POSITIVE_RECORD.md §11（新附页：Browser 字符串 API 误射命令注入；精确到 file:line+规则），我继续实施 B7；提交时 gate 若再拦，按 §11 精确匹配处置 |
-| B | 我改用"手写字符扫描循环"实现 markdown/json 定位（代码更冗长、可读性下降，动机部分为兼容扫描器——与禁令有张力，需你明示豁免） |
-| C | 暂缓 B7，先做 B4/B6（不受该规则影响的仓），B7 等待 allowlist 版 mimosa（U3） |
+| B         | 我改用"手写字符扫描循环"实现 markdown/json 定位（代码更冗长、可读性下降，动机部分为兼容扫描器——与禁令有张力，需你明示豁免）                                                                   |
+| C         | 暂缓 B7，先做 B4/B6（不受该规则影响的仓），B7 等待 allowlist 版 mimosa（U3）                                                                                                                  |
 
 ```
 B7 STATUS: BLOCKED — 新 HIGH 发现 N-1/N-2/N-3（浏览器字符串 API 误射命令注入）

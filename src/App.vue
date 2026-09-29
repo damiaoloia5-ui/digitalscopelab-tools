@@ -39,8 +39,16 @@ const pageTitle = computed(() => {
 <template>
   <div class="app">
     <header class="app__header">
-      <RouterLink to="/" class="app__brand">DigitalScope <span>Tools</span></RouterLink>
-      <nav class="app__nav" :aria-label="locale === 'zh' ? '工具导航' : 'Tool navigation'">
+      <RouterLink
+        to="/"
+        class="app__brand"
+      >
+        DigitalScope <span>Tools</span>
+      </RouterLink>
+      <nav
+        class="app__nav"
+        :aria-label="locale === 'zh' ? '工具导航' : 'Tool navigation'"
+      >
         <RouterLink
           v-for="tool in TOOL_REGISTRY"
           :key="tool.id"
@@ -51,7 +59,11 @@ const pageTitle = computed(() => {
           {{ locale === 'zh' ? tool.nameZh : tool.nameEn }}
         </RouterLink>
       </nav>
-      <button type="button" class="app__locale" @click="switchLocale">
+      <button
+        type="button"
+        class="app__locale"
+        @click="switchLocale"
+      >
         {{ locale === 'zh' ? 'EN' : '中' }}
       </button>
     </header>
@@ -61,12 +73,22 @@ const pageTitle = computed(() => {
     </main>
 
     <footer class="app__footer">
-      <p class="app__privacy" data-testid="privacy-line">🔒 {{ privacyLine }}</p>
+      <p
+        class="app__privacy"
+        data-testid="privacy-line"
+      >
+        🔒 {{ privacyLine }}
+      </p>
       <p class="app__meta">
         {{ locale === 'zh' ? CATEGORY_LABELS_ZH.format + ' · 编解码 · 生成 · 测试 · 转换' : '' }}
         DigitalScopeLab 生态 · tools.digitalscopelab.com
       </p>
-      <p class="app__meta app__meta--title" aria-hidden="true">{{ pageTitle }}</p>
+      <p
+        class="app__meta app__meta--title"
+        aria-hidden="true"
+      >
+        {{ pageTitle }}
+      </p>
     </footer>
   </div>
 </template>

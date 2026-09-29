@@ -25,16 +25,20 @@ const inputValue = defineModel<string>('input', { default: '' })
 const copied = ref(false)
 
 const name = computed(() => (props.locale === 'zh' ? props.tool.nameZh : props.tool.nameEn))
-const description = computed(() =>
-  props.locale === 'zh' ? props.tool.descZh : props.tool.descEn,
-)
+const description = computed(() => (props.locale === 'zh' ? props.tool.descZh : props.tool.descEn))
 const privacyNote = computed(() =>
   props.locale === 'zh' ? props.tool.privacyNoteZh : props.tool.privacyNoteEn,
 )
 const inputLabel = computed(() => (props.locale === 'zh' ? '输入' : 'Input'))
 const outputLabel = computed(() => (props.locale === 'zh' ? '输出' : 'Output'))
 const copyLabel = computed(() =>
-  copied.value ? (props.locale === 'zh' ? '已复制 ✓' : 'Copied ✓') : props.locale === 'zh' ? '复制' : 'Copy',
+  copied.value
+    ? props.locale === 'zh'
+      ? '已复制 ✓'
+      : 'Copied ✓'
+    : props.locale === 'zh'
+      ? '复制'
+      : 'Copy',
 )
 const clearLabel = computed(() => (props.locale === 'zh' ? '清空' : 'Clear'))
 const swapLabel = computed(() => (props.locale === 'zh' ? '输出 → 输入' : 'Output → Input'))
@@ -80,16 +84,34 @@ function useOutputAsInput(): void {
 <template>
   <article class="shell">
     <header class="shell__head">
-      <h1 class="shell__title">{{ name }}</h1>
-      <p class="shell__desc">{{ description }}</p>
-      <p class="shell__privacy" data-testid="tool-privacy">🔒 {{ privacyNote }}</p>
+      <h1 class="shell__title">
+        {{ name }}
+      </h1>
+      <p class="shell__desc">
+        {{ description }}
+      </p>
+      <p
+        class="shell__privacy"
+        data-testid="tool-privacy"
+      >
+        🔒 {{ privacyNote }}
+      </p>
     </header>
 
     <div class="shell__grid">
       <section class="shell__pane">
         <div class="shell__pane-head">
-          <label class="shell__label" for="tool-input">{{ inputLabel }}</label>
-          <button type="button" class="shell__mini" @click="clearAll">{{ clearLabel }}</button>
+          <label
+            class="shell__label"
+            for="tool-input"
+          >{{ inputLabel }}</label>
+          <button
+            type="button"
+            class="shell__mini"
+            @click="clearAll"
+          >
+            {{ clearLabel }}
+          </button>
         </div>
         <textarea
           id="tool-input"
@@ -126,7 +148,10 @@ function useOutputAsInput(): void {
             </button>
           </div>
         </div>
-        <output class="shell__output" data-testid="tool-output">{{
+        <output
+          class="shell__output"
+          data-testid="tool-output"
+        >{{
           outputText.length > 0 ? outputText : '—'
         }}</output>
       </section>

@@ -29,7 +29,10 @@ export function decodeJwt(token: string): JwtDecodeResult {
   if (trimmed.length === 0) return { ok: false, reason: 'empty token' }
   const parts = trimmed.split('.')
   if (parts.length !== 3) {
-    return { ok: false, reason: `expected 3 segments (header.payload.signature), got ${parts.length}` }
+    return {
+      ok: false,
+      reason: `expected 3 segments (header.payload.signature), got ${parts.length}`,
+    }
   }
   try {
     const headerText = base64UrlToText(parts[0]!)
@@ -55,7 +58,9 @@ export function decodeJwt(token: string): JwtDecodeResult {
 }
 
 /** 常见标准声明的时间戳字段 → 人类可读时间（iat/exp/nbf） */
-export function humanizeClaims(payloadText: string): Array<{ claim: string; value: string; time: string | null }> {
+export function humanizeClaims(
+  payloadText: string,
+): Array<{ claim: string; value: string; time: string | null }> {
   let payload: Record<string, unknown>
   try {
     payload = JSON.parse(payloadText) as Record<string, unknown>

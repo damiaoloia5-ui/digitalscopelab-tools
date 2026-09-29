@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "mimosa-finding-ledger-batch/v1",
+  "batchId": "stop-20260928T133508515Z-7488-4ad256e68550",
+  "runId": "20260928T133508515Z-7488-4ad256e68550",
+  "runStatus": "inconclusive",
+  "coverage": {
+    "status": "partial",
+    "reasons": [
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "package-lock.json",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "package-lock.json",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      }
+    ]
+  },
+  "source": {
+    "component": "zcode-hook",
+    "operationId": "Stop"
+  },
+  "revision": "9041a6e286fc0cdc6770aaf6d4fa87b0fc961f6c",
+  "diffHash": "0851cca30c35851107abb8c81e4eda348a54af26cddd6006b84037f6abf4f1a3",
+  "rulesVersion": "unavailable",
+  "sessionHash": "5ea1f6f3ef6ff45b4f8c1b4972a65c939898667dbf07a505f3914d9f1336d2d2",
+  "reportRef": ".mimosa/reports/task-review-sess_a48829f3-a4c0-4560-bbca-639684000a29-20260928T133508515Z-7488-4ad256e68550.json",
+  "events": [
+    {
+      "eventId": "hook-150329f39d776d2d1659d319b1c324d9",
+      "findingId": "mimosa-1a2fff2de7be8dbfad66adb6",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:29:18.469Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/json/json.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "ae72a33041b110ad9851b309bc9a0df5a0bd396cf78ceeb9d35b4de8272fe96a",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 32,
+      "endLine": 32,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "ae72a33041b110ad9851b309bc9a0df5a0bd396cf78ceeb9d35b4de8272fe96a"
+      },
+      "sequence": 0
+    },
+    {
+      "eventId": "hook-5bd4a822e718ae4aae902f8cd88d2185",
+      "findingId": "mimosa-1a2fff2de7be8dbfad66adb6",
+      "type": "static_fix_verified",
+      "at": "2026-09-28T13:29:51.365Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/json/json.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "ae72a33041b110ad9851b309bc9a0df5a0bd396cf78ceeb9d35b4de8272fe96a",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 32,
+      "endLine": 32,
+      "reasonCode": "static_rescan_passed",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "static_scan",
+        "boundary": "observed",
+        "producer": "deterministic",
+        "evidenceHash": "ae72a33041b110ad9851b309bc9a0df5a0bd396cf78ceeb9d35b4de8272fe96a"
+      },
+      "sequence": 1
+    },
+    {
+      "eventId": "hook-d65e73122b5fc8b2bc47605eac932f2b",
+      "findingId": "mimosa-a647811b93281830020326a7",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:31:09.152Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/regex/regex.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "ac5db1adad2a3ebed6242ea7ac7c8e458b6ae90d682b5427bd9f39aa564caa5e",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 50,
+      "endLine": 50,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "ac5db1adad2a3ebed6242ea7ac7c8e458b6ae90d682b5427bd9f39aa564caa5e"
+      },
+      "sequence": 2
+    },
+    {
+      "eventId": "hook-4cbda0b9113dc9e5a6102f380bbcbf52",
+      "findingId": "mimosa-e55145018055a936dd8ea9ec",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:31:09.152Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/regex/regex.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "68ab044128cc085b4d170525d5a67cd0d6bab291c33b32e3fd2871fdc8591efd",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 60,
+      "endLine": 60,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "68ab044128cc085b4d170525d5a67cd0d6bab291c33b32e3fd2871fdc8591efd"
+      },
+      "sequence": 3
+    },
+    {
+      "eventId": "hook-03846af95132f3da93e189eabb4ad6e9",
+      "findingId": "mimosa-a647811b93281830020326a7",
+      "type": "static_fix_verified",
+      "at": "2026-09-28T13:31:42.465Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/regex/regex.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "ac5db1adad2a3ebed6242ea7ac7c8e458b6ae90d682b5427bd9f39aa564caa5e",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 50,
+      "endLine": 50,
+      "reasonCode": "static_rescan_passed",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "static_scan",
+        "boundary": "observed",
+        "producer": "deterministic",
+        "evidenceHash": "ac5db1adad2a3ebed6242ea7ac7c8e458b6ae90d682b5427bd9f39aa564caa5e"
+      },
+      "sequence": 4
+    },
+    {
+      "eventId": "hook-7861f3323fbda349b86338c9b204313c",
+      "findingId": "mimosa-e55145018055a936dd8ea9ec",
+      "type": "static_fix_verified",
+      "at": "2026-09-28T13:31:42.465Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/regex/regex.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "68ab044128cc085b4d170525d5a67cd0d6bab291c33b32e3fd2871fdc8591efd",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 60,
+      "endLine": 60,
+      "reasonCode": "static_rescan_passed",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "static_scan",
+        "boundary": "observed",
+        "producer": "deterministic",
+        "evidenceHash": "68ab044128cc085b4d170525d5a67cd0d6bab291c33b32e3fd2871fdc8591efd"
+      },
+      "sequence": 5
+    },
+    {
+      "eventId": "hook-ede68211f675e4c5cf424e4e6b099059",
+      "findingId": "mimosa-9a14d6ce00872ea25ed30fa8",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:32:17.289Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/markdown/markdown.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "f335b19c0be92f8748ac36e5f59fe5abde11a46c7317741b02d517e792d8804a",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 100,
+      "endLine": 100,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "f335b19c0be92f8748ac36e5f59fe5abde11a46c7317741b02d517e792d8804a"
+      },
+      "sequence": 6
+    },
+    {
+      "eventId": "hook-0a4a0b4e40fce227c75e7b472ff7630a",
+      "findingId": "mimosa-236e53baec74110b88238bf3",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:32:17.289Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/markdown/markdown.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "a69b75125e167891a590144b2bcf62548a1496c3c9c7a25b4503bb18c962f9ea",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 116,
+      "endLine": 116,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "a69b75125e167891a590144b2bcf62548a1496c3c9c7a25b4503bb18c962f9ea"
+      },
+      "sequence": 7
+    },
+    {
+      "eventId": "hook-604cd6b45a5cec73e5c83cde2e756629",
+      "findingId": "mimosa-a47841b8a158db39f7001627",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:32:17.289Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/markdown/markdown.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "4ee6af124c9e90527b644e3f0281f6403741357e164d81298e29fabb8d85136e",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 128,
+      "endLine": 128,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "4ee6af124c9e90527b644e3f0281f6403741357e164d81298e29fabb8d85136e"
+      },
+      "sequence": 8
+    },
+    {
+      "eventId": "hook-09794daf94b20079390b7bde9940cdbd",
+      "findingId": "mimosa-70492da6fc1d5bb09fe14830",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "f1edd53dd116fa2cb0b3f655b47acedcd9f3d6d5326bcd3143ab89029683b914",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 22,
+      "endLine": 22,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "f1edd53dd116fa2cb0b3f655b47acedcd9f3d6d5326bcd3143ab89029683b914"
+      },
+      "sequence": 9
+    },
+    {
+      "eventId": "hook-d311845395e00403f83cfea5631abe8e",
+      "findingId": "mimosa-3dc783ff066e98c6a5c0a7b3",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "ddf5a9ac38ebf87e65ea06351ed5efd64651de5d49472dd5c7a732117c6daa5e",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 23,
+      "endLine": 23,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "ddf5a9ac38ebf87e65ea06351ed5efd64651de5d49472dd5c7a732117c6daa5e"
+      },
+      "sequence": 10
+    },
+    {
+      "eventId": "hook-9b10a4e99b3932274aa9b183c4b3ceea",
+      "findingId": "mimosa-8353819f96e68b0e03be6026",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "baed20fb72392e8a3bf3ac93f73f6b1a0cd5ed837311d600facf9e54a17128e0",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 26,
+      "endLine": 26,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "baed20fb72392e8a3bf3ac93f73f6b1a0cd5ed837311d600facf9e54a17128e0"
+      },
+      "sequence": 11
+    },
+    {
+      "eventId": "hook-27227e898b90a61033c81088a10a844d",
+      "findingId": "mimosa-0c61d630fdbc51a94e31e9a3",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "563803e9149e34c4ba4dba10334470f920c95c6fa2411b7cfd024bfdebe6012b",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 27,
+      "endLine": 27,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "563803e9149e34c4ba4dba10334470f920c95c6fa2411b7cfd024bfdebe6012b"
+      },
+      "sequence": 12
+    },
+    {
+      "eventId": "hook-08a06a99652b859aed3752f5ee871a8d",
+      "findingId": "mimosa-b9dc2455964ce6c6f228d26b",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "5f09f2fe90a53dfa984cb20a977e50e8a35060d3aec0c5df55aecc34621c2a58",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 28,
+      "endLine": 28,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "5f09f2fe90a53dfa984cb20a977e50e8a35060d3aec0c5df55aecc34621c2a58"
+      },
+      "sequence": 13
+    },
+    {
+      "eventId": "hook-fc759ca66e45d11952c0cdf4e58daed3",
+      "findingId": "mimosa-46ef024fb8292a18559faac8",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "945a04dbbd36185e7e27f2c674553d04fda44e1218586291073359f67069a288",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 29,
+      "endLine": 29,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "945a04dbbd36185e7e27f2c674553d04fda44e1218586291073359f67069a288"
+      },
+      "sequence": 14
+    },
+    {
+      "eventId": "hook-3766608b9a81dca1435b74ba3080b20d",
+      "findingId": "mimosa-99a40a257adbdb0f9541df54",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "ce4661b46fd30ec4b6ee9a97518956c9b0711ea2258759ea89ffc2200eff025f",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 30,
+      "endLine": 30,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "ce4661b46fd30ec4b6ee9a97518956c9b0711ea2258759ea89ffc2200eff025f"
+      },
+      "sequence": 15
+    },
+    {
+      "eventId": "hook-db4c62841ccb50f3f87808e29af86060",
+      "findingId": "mimosa-5a22d24fb3f236cef7ee6b2b",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "2b8aff23336b63fe0480b1185329f314a3aed25c1049206579d063888092c25d",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 32,
+      "endLine": 32,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "2b8aff23336b63fe0480b1185329f314a3aed25c1049206579d063888092c25d"
+      },
+      "sequence": 16
+    },
+    {
+      "eventId": "hook-a31ac1eb690b97e9134963c65a698fc0",
+      "findingId": "mimosa-e182cac115d55de281c700ed",
+      "type": "finding_observed",
+      "at": "2026-09-28T13:35:08.515Z",
+      "identity": {
+        "projectRelativeFile": "package.json",
+        "ruleId": "mimosa.supply.version-range",
+        "codeEvidenceHash": "564e11807f781b305b9a3f7324359d085aff58f6e56de991070894cfb9a5e14f",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 33,
+      "endLine": 33,
+      "reasonCode": "observe",
+      "reportedToAgent": false,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "564e11807f781b305b9a3f7324359d085aff58f6e56de991070894cfb9a5e14f"
+      },
+      "sequence": 17
+    }
+  ],
+  "observedFindingIds": [],
+  "verifiedFiles": [
+    {
+      "file": "vite.config.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "src/registry/tools.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "src/router/index.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "src/main.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "src/tools/json/json.core.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "src/tools/jwt/jwt.core.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "src/tools/base64/base64.core.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "src/tools/uuid/uuid.core.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": "src/tools/regex/regex.core.ts",
+      "direct": "complete",
+      "projectContext": "partial"
+    }
+  ],
+  "recordedAt": "2026-09-28T13:35:08.855Z"
+}

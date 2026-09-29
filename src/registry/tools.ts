@@ -41,7 +41,8 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     nameZh: 'JSON 格式化 / 校验',
     nameEn: 'JSON Formatter / Validator',
     descZh: '格式化、压缩、校验 JSON，错误定位到行列；支持键排序与大输入。',
-    descEn: 'Format, minify and validate JSON with line/column error positions; optional key sorting.',
+    descEn:
+      'Format, minify and validate JSON with line/column error positions; optional key sorting.',
     category: 'format',
     keywords: ['json', 'format', 'prettify', 'minify', 'validate', '格式化', '校验', '压缩'],
     privacyNoteZh: COMMON_PRIVACY_ZH,
@@ -56,7 +57,8 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     nameZh: 'JWT 解码器',
     nameEn: 'JWT Decoder',
     descZh: '解码 JWT 的 header 与 payload（Base64URL）。仅解码，不验证签名——页面会明确提示。',
-    descEn: 'Decode JWT header and payload (Base64URL). Decode only — signature is NOT verified (clearly disclosed).',
+    descEn:
+      'Decode JWT header and payload (Base64URL). Decode only — signature is NOT verified (clearly disclosed).',
     category: 'encode',
     keywords: ['jwt', 'token', 'decode', 'json web token', '解码', '令牌'],
     privacyNoteZh: COMMON_PRIVACY_ZH + ' 解码不等于验证：本工具不校验签名，令牌真实性未确认。',
@@ -72,7 +74,8 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     nameZh: 'Base64 编解码',
     nameEn: 'Base64 Encode / Decode',
     descZh: 'UTF-8 安全的 Base64 编码与解码（TextEncoder/Decoder，支持中文与 URL-safe 变体）。',
-    descEn: 'UTF-8 safe Base64 encode/decode (TextEncoder/Decoder; supports CJK and URL-safe variant).',
+    descEn:
+      'UTF-8 safe Base64 encode/decode (TextEncoder/Decoder; supports CJK and URL-safe variant).',
     category: 'encode',
     keywords: ['base64', 'encode', 'decode', '编码', '解码', 'url safe'],
     privacyNoteZh: COMMON_PRIVACY_ZH,
@@ -87,7 +90,8 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     nameZh: 'UUID 生成器',
     nameEn: 'UUID Generator',
     descZh: '批量生成 UUID v4（crypto.randomUUID）与 v7（时间有序，实验性）；大小写与连字符可选。',
-    descEn: 'Batch-generate UUID v4 (crypto.randomUUID) and v7 (time-ordered, experimental); case and hyphen options.',
+    descEn:
+      'Batch-generate UUID v4 (crypto.randomUUID) and v7 (time-ordered, experimental); case and hyphen options.',
     category: 'generate',
     keywords: ['uuid', 'guid', 'v4', 'v7', '生成', 'random', 'identifier'],
     privacyNoteZh: COMMON_PRIVACY_ZH,
@@ -102,7 +106,8 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     nameZh: '正则表达式测试器',
     nameEn: 'Regex Tester',
     descZh: '实时高亮匹配、分组捕获表、标志切换；无效模式给出定位提示；大输入自动保护。',
-    descEn: 'Live match highlighting, capture group table, flag toggles; invalid-pattern diagnostics; large-input guard.',
+    descEn:
+      'Live match highlighting, capture group table, flag toggles; invalid-pattern diagnostics; large-input guard.',
     category: 'test',
     keywords: ['regex', 'regexp', '正则', '匹配', 'match', 'test', 'pattern'],
     privacyNoteZh: COMMON_PRIVACY_ZH,
@@ -117,7 +122,8 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     nameZh: 'Markdown 预览',
     nameEn: 'Markdown Preview',
     descZh: '左侧编辑右侧实时预览；安全渲染（自写解析器，无脚本执行，输出经转义）。',
-    descEn: 'Split-pane live preview; safe rendering (in-house parser, no script execution, escaped output).',
+    descEn:
+      'Split-pane live preview; safe rendering (in-house parser, no script execution, escaped output).',
     category: 'convert',
     keywords: ['markdown', 'md', 'preview', '预览', '渲染', 'editor'],
     privacyNoteZh: COMMON_PRIVACY_ZH,
@@ -132,7 +138,8 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     nameZh: 'Unix 时间戳转换',
     nameEn: 'Timestamp Converter',
     descZh: '时间戳与日期双向转换；秒/毫秒自动识别；本地 / UTC / ISO 8601 三态显示。',
-    descEn: 'Bidirectional timestamp ↔ date conversion; auto-detects seconds/milliseconds; local / UTC / ISO 8601 views.',
+    descEn:
+      'Bidirectional timestamp ↔ date conversion; auto-detects seconds/milliseconds; local / UTC / ISO 8601 views.',
     category: 'convert',
     keywords: ['timestamp', 'unix', 'epoch', '时间戳', '日期', 'date', 'utc', 'iso'],
     privacyNoteZh: COMMON_PRIVACY_ZH,
@@ -147,7 +154,8 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     nameZh: 'Cron 表达式生成器',
     nameEn: 'Cron Generator / Inspector',
     descZh: '解析标准 5 段 cron（分 时 日 月 周），生成中文/英文描述与未来执行时间预览。',
-    descEn: 'Parse standard 5-field cron (min hour dom month dow); generate human description and next-run preview.',
+    descEn:
+      'Parse standard 5-field cron (min hour dom month dow); generate human description and next-run preview.',
     category: 'generate',
     keywords: ['cron', 'crontab', 'schedule', '定时', '表达式', '计划任务'],
     privacyNoteZh: COMMON_PRIVACY_ZH,

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "mimosa-finding-ledger-batch/v1",
+  "batchId": "pretooluse-fabd13437fff08af16fb2e2cfaaba7fc",
+  "runId": null,
+  "runStatus": "completed",
+  "coverage": {
+    "status": "complete",
+    "reasons": []
+  },
+  "source": {
+    "component": "zcode-hook",
+    "operationId": "PreToolUse"
+  },
+  "revision": null,
+  "diffHash": null,
+  "rulesVersion": null,
+  "sessionHash": "5ea1f6f3ef6ff45b4f8c1b4972a65c939898667dbf07a505f3914d9f1336d2d2",
+  "reportRef": null,
+  "events": [
+    {
+      "eventId": "hook-ede68211f675e4c5cf424e4e6b099059",
+      "findingId": "mimosa-9a14d6ce00872ea25ed30fa8",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:32:17.289Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/markdown/markdown.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "f335b19c0be92f8748ac36e5f59fe5abde11a46c7317741b02d517e792d8804a",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 100,
+      "endLine": 100,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "f335b19c0be92f8748ac36e5f59fe5abde11a46c7317741b02d517e792d8804a"
+      },
+      "sequence": 0
+    },
+    {
+      "eventId": "hook-0a4a0b4e40fce227c75e7b472ff7630a",
+      "findingId": "mimosa-236e53baec74110b88238bf3",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:32:17.289Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/markdown/markdown.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "a69b75125e167891a590144b2bcf62548a1496c3c9c7a25b4503bb18c962f9ea",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 116,
+      "endLine": 116,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "a69b75125e167891a590144b2bcf62548a1496c3c9c7a25b4503bb18c962f9ea"
+      },
+      "sequence": 1
+    },
+    {
+      "eventId": "hook-604cd6b45a5cec73e5c83cde2e756629",
+      "findingId": "mimosa-a47841b8a158db39f7001627",
+      "type": "finding_blocked",
+      "at": "2026-09-28T13:32:17.289Z",
+      "identity": {
+        "projectRelativeFile": "src/tools/markdown/markdown.core.ts",
+        "ruleId": "security",
+        "codeEvidenceHash": "4ee6af124c9e90527b644e3f0281f6403741357e164d81298e29fabb8d85136e",
+        "confidence": "stable"
+      },
+      "scope": "direct",
+      "line": 128,
+      "endLine": 128,
+      "reasonCode": "deny",
+      "reportedToAgent": true,
+      "evidence": {
+        "kind": "source",
+        "boundary": "candidate",
+        "producer": "deterministic",
+        "evidenceHash": "4ee6af124c9e90527b644e3f0281f6403741357e164d81298e29fabb8d85136e"
+      },
+      "sequence": 2
+    }
+  ],
+  "observedFindingIds": [],
+  "verifiedFiles": [],
+  "recordedAt": "2026-09-28T13:32:17.615Z"
+}
