@@ -22,6 +22,22 @@ function switchLocale(): void {
   locale.value = locale.value === 'zh' ? 'en' : 'zh'
 }
 
+/* ---------------- 壳层状态：顶栏滚动后的玻璃化 + 底缘辉光 ---------------- */
+
+const scrolled = ref(false)
+
+function onScroll(): void {
+  scrolled.value = window.scrollY > 8
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('scroll', onScroll, { passive: true })
+}
+
+onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') window.removeEventListener('scroll', onScroll)
+})
+
 /* ---------------- §19 移动导航：紧凑壳 + 抽屉（搜索/分类/全部工具） ---------------- */
 
 const drawerOpen = ref(false)
@@ -88,17 +104,11 @@ const t = {
 
 <template>
   <div class="app">
-    <header class="app__header">
-      <RouterLink
-        to="/"
-        class="app__brand"
-      >
-        DigitalScope <span>Tools</span>
-      </RouterLink>
-      <nav
-        class="app__nav"
-        :aria-label="locale === 'zh' ? '工具导航' : 'Tool navigation'"
-      >
+    <!-- 视觉轮：环境光斑层（纯装饰，fixed 于内容之下） -->
+    <div class="stage-orbs" aria-hidden="true" />
+    <header class="app__header" :class="{ 'app__header--scrolled': scrolled }">
+      <RouterLink to="/" class="app__brand"> DigitalScope <span>Tools</span> </RouterLink>
+      <nav class="app__nav" :aria-label="locale === 'zh' ? '工具导航' : 'Tool navigation'">
         <RouterLink
           v-for="tool in TOOL_REGISTRY"
           :key="tool.id"
@@ -109,11 +119,7 @@ const t = {
           {{ locale === 'zh' ? tool.nameZh : tool.nameEn }}
         </RouterLink>
       </nav>
-      <button
-        type="button"
-        class="app__locale"
-        @click="switchLocale"
-      >
+      <button type="button" class="app__locale" @click="switchLocale">
         {{ locale === 'zh' ? 'EN' : '中' }}
       </button>
       <button
@@ -124,12 +130,7 @@ const t = {
         :aria-label="t.openMenu[locale]"
         @click="openDrawer"
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 18 18"
-          aria-hidden="true"
-        >
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
           <path
             d="M2 4.5h14M2 9h14M2 13.5h14"
             stroke="currentColor"
@@ -141,34 +142,26 @@ const t = {
     </header>
 
     <main class="app__main">
-      <RouterView />
+      <RouterView v-slot="{ Component }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </RouterView>
     </main>
 
     <footer class="app__footer">
-      <p
-        class="app__privacy"
-        data-testid="privacy-line"
-      >
-        🔒 {{ privacyLine }}
-      </p>
+      <p class="app__privacy" data-testid="privacy-line">🔒 {{ privacyLine }}</p>
       <p class="app__meta">
         {{ locale === 'zh' ? '格式化 · 编解码 · 生成 · 测试 · 转换 · ' : '' }}
         DigitalScopeLab 生态 · tools.digitalscopelab.com
       </p>
-      <p
-        class="app__meta app__meta--title"
-        aria-hidden="true"
-      >
+      <p class="app__meta app__meta--title" aria-hidden="true">
         {{ pageTitle }}
       </p>
     </footer>
 
     <!-- §19 移动导航抽屉：搜索 + 分类 + 全部 8 个工具（顶栏不再常驻罗列） -->
-    <div
-      v-if="drawerOpen"
-      class="app__scrim"
-      @click="closeDrawer"
-    />
+    <div v-if="drawerOpen" class="app__scrim" @click="closeDrawer" />
     <div
       v-if="drawerOpen"
       id="tools-drawer"
@@ -196,13 +189,9 @@ const t = {
         class="app__drawer-search"
         :placeholder="t.drawerSearch[locale]"
         :aria-label="t.drawerSearch[locale]"
-      >
+      />
       <nav class="app__drawer-nav" :aria-label="t.drawerTitle[locale]">
-        <section
-          v-for="group in drawerGroups"
-          :key="group.key"
-          class="app__drawer-group"
-        >
+        <section v-for="group in drawerGroups" :key="group.key" class="app__drawer-group">
           <p class="app__drawer-group-label">{{ group.label }}</p>
           <RouterLink
             v-for="tool in group.tools"
@@ -217,11 +206,7 @@ const t = {
           {{ t.noResults[locale] }}
         </p>
       </nav>
-      <button
-        type="button"
-        class="app__locale app__locale--drawer"
-        @click="switchLocale"
-      >
+      <button type="button" class="app__locale app__locale--drawer" @click="switchLocale">
         {{ locale === 'zh' ? 'EN' : '中' }}
       </button>
     </div>
@@ -240,11 +225,23 @@ const t = {
   align-items: center;
   gap: 20px;
   padding: 12px 24px;
-  border-bottom: 1px solid #e2e8f0;
-  background: #fff;
+  border-bottom: 1px solid transparent;
+  background: rgb(250 251 253 / 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
   z-index: 10;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* 滚动后：实线边 + 底缘辉光（渐隐入） */
+.app__header--scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: 0 6px 24px -18px rgb(53 99 233 / 0.35);
 }
 
 .app__brand {
@@ -253,6 +250,7 @@ const t = {
   color: #1f2d3d;
   text-decoration: none;
   white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 .app__brand span {
@@ -267,11 +265,15 @@ const t = {
 }
 
 .app__nav-link {
+  position: relative;
   font-size: 12.5px;
   color: #475569;
   text-decoration: none;
-  padding: 5px 9px;
-  border-radius: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
 }
 
 .app__nav-link:hover {
@@ -285,15 +287,37 @@ const t = {
   font-weight: 600;
 }
 
+/* 激活态滑动微光：底缘 2px 渐变条 */
+.app__nav-link.router-link-active::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, #3563e9, transparent);
+}
+
 .app__locale {
   border: 1px solid #dfe4ec;
   background: #fafbfd;
-  border-radius: 6px;
+  border-radius: 999px;
   font-size: 12px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   cursor: pointer;
   color: #475569;
   flex: none;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.app__locale:hover {
+  border-color: #3563e9;
+  color: #2456d6;
+  box-shadow: 0 0 0 3px var(--accent-glow, rgb(53 99 233 / 0.14));
 }
 
 .app__menu {
@@ -304,7 +328,7 @@ const t = {
   align-items: center;
   justify-content: center;
   border: 1px solid #dfe4ec;
-  border-radius: 6px;
+  border-radius: 10px;
   background: #fafbfd;
   color: #1f2d3d;
   cursor: pointer;
@@ -320,8 +344,9 @@ const t = {
 
 .app__footer {
   border-top: 1px solid #e2e8f0;
-  padding: 16px 24px;
-  background: #fafbfd;
+  padding: 18px 24px 22px;
+  background:
+    radial-gradient(600px 160px at 50% 0%, rgb(53 99 233 / 0.05), transparent 70%), #fafbfd;
 }
 
 .app__privacy {
@@ -343,6 +368,23 @@ const t = {
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+}
+
+/* 路由切换：轻微上移淡入（reduced-motion 由全局降级） */
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.18s var(--ease-out),
+    transform 0.18s var(--ease-out);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+}
+
+.page-leave-to {
+  opacity: 0;
 }
 
 /* ---------------- §19 移动抽屉 ---------------- */

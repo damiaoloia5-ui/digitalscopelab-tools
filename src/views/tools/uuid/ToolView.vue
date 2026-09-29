@@ -46,62 +46,28 @@ function regenerate(): void {
 </script>
 
 <template>
-  <ToolShell
-    v-model:input="input"
-    v-model:output="regeneratedOutput"
-    :tool="tool"
-    :locale="locale"
-  >
+  <ToolShell v-model:input="input" v-model:output="regeneratedOutput" :tool="tool" :locale="locale">
     <template #params>
       <div class="uuid__controls">
         <label class="uuid__field">
           {{ t.count[locale] }}
-          <input
-            v-model.number="count"
-            type="number"
-            min="1"
-            max="500"
-            class="uuid__count"
-          >
+          <input v-model.number="count" type="number" min="1" max="500" class="uuid__count" />
         </label>
         <label class="uuid__mode">
-          <input
-            v-model="version"
-            type="radio"
-            value="v4"
-            name="uuid-version"
-          > v4
+          <input v-model="version" type="radio" value="v4" name="uuid-version" /> v4
         </label>
         <label class="uuid__mode">
-          <input
-            v-model="version"
-            type="radio"
-            value="v7"
-            name="uuid-version"
-          >
+          <input v-model="version" type="radio" value="v7" name="uuid-version" />
           v7
-          <span
-            v-if="version === 'v7'"
-            class="uuid__v7note"
-          >{{ t.v7note[locale] }}</span>
+          <span v-if="version === 'v7'" class="uuid__v7note">{{ t.v7note[locale] }}</span>
         </label>
         <label class="uuid__check">
-          <input
-            v-model="uppercase"
-            type="checkbox"
-          > {{ t.uppercase[locale] }}
+          <input v-model="uppercase" type="checkbox" /> {{ t.uppercase[locale] }}
         </label>
         <label class="uuid__check">
-          <input
-            v-model="hyphens"
-            type="checkbox"
-          > {{ t.hyphens[locale] }}
+          <input v-model="hyphens" type="checkbox" /> {{ t.hyphens[locale] }}
         </label>
-        <button
-          type="button"
-          class="uuid__regen"
-          @click="regenerate"
-        >
+        <button type="button" class="uuid__regen" @click="regenerate">
           {{ t.generate[locale] }}
         </button>
       </div>

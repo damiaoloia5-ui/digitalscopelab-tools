@@ -73,7 +73,10 @@ context.on('request', (request) => {
   const claims = await page.locator('[data-testid="jwt-claims"]').count()
   const decodeNote = await page.locator('[data-testid="jwt-decode-only"]').textContent()
   record('JWT：claims 表渲染', claims === 1)
-  record('JWT：不验签显式披露', decodeNote.includes('不验证签名') || decodeNote.includes('NOT verified'))
+  record(
+    'JWT：不验签显式披露',
+    decodeNote.includes('不验证签名') || decodeNote.includes('NOT verified'),
+  )
 
   // Base64：编码
   await page.goto(`${BASE}/tools/base64`, { waitUntil: 'networkidle' })
@@ -109,8 +112,13 @@ context.on('request', (request) => {
   await page.fill('#tool-input', '<script>window.__pwned=1</script>[x](javascript:alert(1))')
   await page.waitForTimeout(300)
   const pwned = await page.evaluate(() => window.__pwned)
-  const badHref = await page.locator('[data-testid="markdown-preview"] a[href^="javascript"]').count()
-  record('Markdown XSS：script 不执行 + javascript: href 不存在', pwned === undefined && badHref === 0)
+  const badHref = await page
+    .locator('[data-testid="markdown-preview"] a[href^="javascript"]')
+    .count()
+  record(
+    'Markdown XSS：script 不执行 + javascript: href 不存在',
+    pwned === undefined && badHref === 0,
+  )
 
   // Timestamp：当前时间填入→输出
   await page.goto(`${BASE}/tools/timestamp`, { waitUntil: 'networkidle' })
@@ -130,11 +138,12 @@ context.on('request', (request) => {
   inToolPhase = false
   // 零外发证明（生产构建口径）：静态 bundle 一次性加载；工具输入处理期（逐页清空后）
   // 的任何请求均计为外发——文档导航与静态资源获取已被每次 goto 后的清空排除
-  const toolOps = toolPhaseRequests.filter(
-    (req) =>
-      !req.includes('favicon'),
+  const toolOps = toolPhaseRequests.filter((req) => !req.includes('favicon'))
+  record(
+    '运行时零外发：工具输入处理期间网络请求 = 0',
+    toolOps.length === 0,
+    toolOps.slice(0, 3).join('; '),
   )
-  record('运行时零外发：工具输入处理期间网络请求 = 0', toolOps.length === 0, toolOps.slice(0, 3).join('; '))
   await page.close()
 }
 
@@ -142,10 +151,14 @@ context.on('request', (request) => {
 {
   const page = await context.newPage({ viewport: { width: 390, height: 844 } })
   await page.goto(BASE, { waitUntil: 'networkidle' })
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  )
   record('移动 390px：无横向溢出', overflow <= 1, `overflow=${overflow}px`)
   await page.goto(`${BASE}/tools/json`, { waitUntil: 'networkidle' })
-  const toolOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  const toolOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  )
   record('移动 390px：工具页无溢出', toolOverflow <= 1, `overflow=${toolOverflow}px`)
   await page.close()
 }

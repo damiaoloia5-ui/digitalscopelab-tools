@@ -54,53 +54,26 @@ function loadExample(): void {
 </script>
 
 <template>
-  <ToolShell
-    v-model:input="input"
-    v-model:output="output"
-    :tool="tool"
-    :locale="locale"
-  >
+  <ToolShell v-model:input="input" v-model:output="output" :tool="tool" :locale="locale">
     <template #params>
       <div class="json__controls">
         <label class="json__mode">
-          <input
-            v-model="mode"
-            type="radio"
-            value="format"
-            name="json-mode"
-          >
+          <input v-model="mode" type="radio" value="format" name="json-mode" />
           {{ t.format[locale] }}
         </label>
         <label class="json__mode">
-          <input
-            v-model="mode"
-            type="radio"
-            value="minify"
-            name="json-mode"
-          >
+          <input v-model="mode" type="radio" value="minify" name="json-mode" />
           {{ t.minify[locale] }}
         </label>
         <label class="json__sort">
-          <input
-            v-model="sortKeys"
-            type="checkbox"
-          > {{ t.sortKeys[locale] }}
+          <input v-model="sortKeys" type="checkbox" /> {{ t.sortKeys[locale] }}
         </label>
-        <button
-          type="button"
-          class="json__example"
-          @click="loadExample"
-        >
+        <button type="button" class="json__example" @click="loadExample">
           {{ locale === 'zh' ? '示例' : 'Example' }}
         </button>
       </div>
     </template>
-    <p
-      v-if="errorText !== null"
-      class="json__error"
-      role="alert"
-      data-testid="json-error"
-    >
+    <p v-if="errorText !== null" class="json__error" role="alert" data-testid="json-error">
       {{ errorText }}
     </p>
     <p

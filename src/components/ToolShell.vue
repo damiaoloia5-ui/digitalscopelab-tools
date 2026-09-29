@@ -84,32 +84,20 @@ function useOutputAsInput(): void {
 <template>
   <article class="shell">
     <header class="shell__head">
-      <h1 class="shell__title">
+      <h1 class="shell__title rise-in" :style="{ '--i': 0 }">
         {{ name }}
       </h1>
-      <p class="shell__desc">
+      <p class="shell__desc rise-in" :style="{ '--i': 1 }">
         {{ description }}
       </p>
-      <p
-        class="shell__privacy"
-        data-testid="tool-privacy"
-      >
-        🔒 {{ privacyNote }}
-      </p>
+      <p class="shell__privacy" data-testid="tool-privacy">🔒 {{ privacyNote }}</p>
     </header>
 
-    <div class="shell__grid">
+    <div class="shell__grid rise-in" :style="{ '--i': 2 }">
       <section class="shell__pane">
         <div class="shell__pane-head">
-          <label
-            class="shell__label"
-            for="tool-input"
-          >{{ inputLabel }}</label>
-          <button
-            type="button"
-            class="shell__mini"
-            @click="clearAll"
-          >
+          <label class="shell__label" for="tool-input">{{ inputLabel }}</label>
+          <button type="button" class="shell__mini" @click="clearAll">
             {{ clearLabel }}
           </button>
         </div>
@@ -126,7 +114,7 @@ function useOutputAsInput(): void {
         </div>
       </section>
 
-      <section class="shell__pane">
+      <section class="shell__pane shell__pane--output">
         <div class="shell__pane-head">
           <label class="shell__label">{{ outputLabel }}</label>
           <div class="shell__actions">
@@ -141,6 +129,7 @@ function useOutputAsInput(): void {
             <button
               type="button"
               class="shell__copy"
+              :class="{ 'shell__copy--done': copied }"
               :disabled="outputText.length === 0"
               @click="copyOutput"
             >
@@ -148,10 +137,7 @@ function useOutputAsInput(): void {
             </button>
           </div>
         </div>
-        <output
-          class="shell__output"
-          data-testid="tool-output"
-        >{{
+        <output class="shell__output" data-testid="tool-output">{{
           outputText.length > 0 ? outputText : '—'
         }}</output>
       </section>
@@ -163,25 +149,34 @@ function useOutputAsInput(): void {
 
 <style scoped>
 .shell__head {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .shell__title {
-  font-size: 20px;
-  font-weight: 700;
-  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  margin: 0 0 5px;
 }
 
 .shell__desc {
   font-size: 13px;
   color: var(--text-secondary);
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .shell__privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12px;
   color: var(--success);
+  font-weight: 600;
   margin: 0;
+  padding: 4px 11px;
+  border: 1px solid rgb(31 122 92 / 0.2);
+  border-radius: 999px;
+  background: rgb(31 122 92 / 0.05);
 }
 
 .shell__grid {
@@ -197,12 +192,29 @@ function useOutputAsInput(): void {
 }
 
 .shell__pane {
+  position: relative;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
   display: flex;
   flex-direction: column;
   min-height: 320px;
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* 焦点所在面板：边框点亮 + 品牌辉光（输入流向感知） */
+.shell__pane:focus-within {
+  border-color: rgb(53 99 233 / 0.45);
+  box-shadow:
+    0 0 0 4px var(--accent-glow),
+    var(--shadow-card);
+}
+
+.shell__pane--output:focus-within {
+  border-color: rgb(53 99 233 / 0.45);
 }
 
 .shell__pane-head {
@@ -215,8 +227,8 @@ function useOutputAsInput(): void {
 
 .shell__label {
   font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 650;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
   text-transform: uppercase;
 }
@@ -229,16 +241,21 @@ function useOutputAsInput(): void {
 .shell__mini {
   border: 1px solid var(--border);
   background: var(--surface);
-  border-radius: 6px;
+  border-radius: 999px;
   font-size: 11.5px;
   color: var(--text-secondary);
-  padding: 3px 10px;
+  padding: 3px 11px;
   cursor: pointer;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
 .shell__mini:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent-strong);
+  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
 .shell__mini:disabled,
@@ -251,16 +268,43 @@ function useOutputAsInput(): void {
   border: 1px solid var(--accent);
   background: var(--accent);
   color: #fff;
-  border-radius: 6px;
+  border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
-  padding: 3px 12px;
+  padding: 3px 13px;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring);
 }
 
 .shell__copy:hover:not(:disabled) {
   background: var(--accent-strong);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.shell__copy:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* 复制成功：绿色确认脉冲 */
+.shell__copy--done {
+  border-color: var(--success);
+  background: var(--success);
+  animation: copy-pop 0.3s var(--ease-spring);
+}
+
+@keyframes copy-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .shell__textarea {

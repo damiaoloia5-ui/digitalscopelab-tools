@@ -44,12 +44,7 @@ const EXAMPLES = ['*/15 * * * *', '0 9 * * 1-5', '30 2 1 * *', '0 0 * * 0', '*/3
 </script>
 
 <template>
-  <ToolShell
-    v-model:input="input"
-    v-model:output="output"
-    :tool="tool"
-    :locale="locale"
-  >
+  <ToolShell v-model:input="input" v-model:output="output" :tool="tool" :locale="locale">
     <template #params>
       <div class="cron__examples">
         <button
@@ -68,12 +63,7 @@ const EXAMPLES = ['*/15 * * * *', '0 9 * * 1-5', '30 2 1 * *', '0 0 * * 0', '*/3
       {{ t.dialect[locale] }}
     </p>
 
-    <p
-      v-if="errorText !== null"
-      class="cron__error"
-      role="alert"
-      data-testid="cron-error"
-    >
+    <p v-if="errorText !== null" class="cron__error" role="alert" data-testid="cron-error">
       {{ errorText }}
     </p>
   </ToolShell>

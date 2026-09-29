@@ -48,43 +48,22 @@ function loadExample(): void {
 </script>
 
 <template>
-  <ToolShell
-    v-model:input="input"
-    v-model:output="output"
-    :tool="tool"
-    :locale="locale"
-  >
+  <ToolShell v-model:input="input" v-model:output="output" :tool="tool" :locale="locale">
     <template #params>
-      <button
-        type="button"
-        class="jwt__example"
-        @click="loadExample"
-      >
+      <button type="button" class="jwt__example" @click="loadExample">
         {{ locale === 'zh' ? '示例令牌' : 'Example token' }}
       </button>
     </template>
 
-    <p
-      class="jwt__warning"
-      data-testid="jwt-decode-only"
-    >
+    <p class="jwt__warning" data-testid="jwt-decode-only">
       {{ t.decodeOnly[locale] }}
     </p>
 
-    <p
-      v-if="errorText !== null"
-      class="jwt__error"
-      role="alert"
-      data-testid="jwt-error"
-    >
+    <p v-if="errorText !== null" class="jwt__error" role="alert" data-testid="jwt-error">
       {{ t.error[locale] }}: {{ errorText }}
     </p>
 
-    <table
-      v-if="claims.length > 0"
-      class="jwt__claims"
-      data-testid="jwt-claims"
-    >
+    <table v-if="claims.length > 0" class="jwt__claims" data-testid="jwt-claims">
       <thead>
         <tr>
           <th>{{ t.claim[locale] }}</th>
@@ -93,10 +72,7 @@ function loadExample(): void {
         </tr>
       </thead>
       <tbody>
-        <tr
-          v-for="claim in claims"
-          :key="claim.claim"
-        >
+        <tr v-for="claim in claims" :key="claim.claim">
           <td class="jwt__claim-name">
             {{ claim.claim }}
           </td>

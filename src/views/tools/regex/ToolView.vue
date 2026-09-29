@@ -43,12 +43,7 @@ const t = {
 </script>
 
 <template>
-  <ToolShell
-    v-model:input="input"
-    v-model:output="output"
-    :tool="tool"
-    :locale="locale"
-  >
+  <ToolShell v-model:input="input" v-model:output="output" :tool="tool" :locale="locale">
     <template #params>
       <div class="rx__controls">
         <label class="rx__field">
@@ -59,7 +54,7 @@ const t = {
             class="rx__pattern"
             :placeholder="t.pattern[locale]"
             spellcheck="false"
-          >
+          />
           /
         </label>
         <input
@@ -69,7 +64,7 @@ const t = {
           :placeholder="t.flags[locale]"
           maxlength="6"
           spellcheck="false"
-        >
+        />
       </div>
     </template>
 
@@ -82,27 +77,13 @@ const t = {
       {{ result.error }}
     </p>
 
-    <div
-      v-if="result.ok"
-      class="rx__meta"
-    >
+    <div v-if="result.ok" class="rx__meta">
       <span data-testid="regex-count">{{ result.matches.length }} {{ t.matches[locale] }}</span>
-      <span
-        v-if="result.truncated"
-        class="rx__trunc"
-      >{{ t.truncated[locale] }}</span>
+      <span v-if="result.truncated" class="rx__trunc">{{ t.truncated[locale] }}</span>
     </div>
 
-    <div
-      v-if="result.ok && segments.length > 0"
-      class="rx__preview"
-      data-testid="regex-preview"
-    >
-      <span
-        v-for="(segment, index) in segments"
-        :key="index"
-        :class="{ rx__hit: segment.hit }"
-      >{{
+    <div v-if="result.ok && segments.length > 0" class="rx__preview" data-testid="regex-preview">
+      <span v-for="(segment, index) in segments" :key="index" :class="{ rx__hit: segment.hit }">{{
         segment.text
       }}</span>
     </div>

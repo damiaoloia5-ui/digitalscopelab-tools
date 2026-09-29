@@ -1,15 +1,21 @@
-/* DigitalScope Tools 全局样式（生态设计语言：灰阶 + 单强调色 + 1px 边框策略） */
+/* DigitalScope Tools 全局样式（生态设计语言：灰阶 + 单强调色 + 1px 边框策略）
+ * V2 视觉层（本地评审批准的美化轮）：蓝图网格底纹 + 环境光斑 + 排版提档。
+ * 全部动效纯 CSS/本地指针变量，无网络、无采集；prefers-reduced-motion 全局降级。 */
 
 :root {
   --bg: #fafbfd;
   --surface: #ffffff;
+  --surface-veiled: rgb(255 255 255 / 0.78);
   --border: #e2e8f0;
+  --border-strong: #cbd5e1;
   --text: #1f2d3d;
   --text-secondary: #475569;
   --text-muted: #94a3b8;
   --accent: #3563e9;
   --accent-strong: #2456d6;
   --accent-subtle: #f0f4ff;
+  --accent-glow: rgb(53 99 233 / 0.14);
+  --accent-2: #7c5cff;
   --danger: #c0392b;
   --danger-subtle: #fef3f2;
   --success: #1f7a5c;
@@ -17,8 +23,24 @@
   --radius-lg: 12px;
   --dur-fast: 120ms;
   --dur-base: 200ms;
+  --dur-slow: 420ms;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-card-hover: 0 2px 6px rgb(15 23 42 / 0.06), 0 18px 40px -16px rgb(53 99 233 / 0.25);
+
+  /* 蓝图网格（1px 细线，32px 步进，低存在感） */
+  --grid-line: rgb(15 23 42 / 0.045);
+  --grid:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  --grid-size: 32px;
+  /* 更亮的网格线：只在光标聚光区域内显现（mask 揭示） */
+  --grid-line-lit: rgb(53 99 233 / 0.16);
+  --grid-lit:
+    linear-gradient(var(--grid-line-lit) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-lit) 1px, transparent 1px);
 }
 
 * {
@@ -37,7 +59,103 @@ body {
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+/* ---------------- 全局背景层：蓝图网格（贴 body，内容之下） ---------------- */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--grid);
+  background-size: var(--grid-size) var(--grid-size);
+  /* 顶部轻微提亮，避免整页平铺感 */
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.45) 45%, rgb(0 0 0 / 0.7));
+}
+
+/* ---------------- 环境光斑：两团慢漂移的柔焦色场（纯装饰） ---------------- */
+
+.stage-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stage-orbs::before,
+.stage-orbs::after {
+  content: '';
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.stage-orbs::before {
+  top: -18vmax;
+  left: -12vmax;
+  background: radial-gradient(circle, rgb(53 99 233 / 0.1), transparent 62%);
+  animation: orb-drift-a 26s var(--ease-out) infinite alternate;
+}
+
+.stage-orbs::after {
+  right: -16vmax;
+  bottom: -20vmax;
+  background: radial-gradient(circle, rgb(124 92 255 / 0.08), transparent 62%);
+  animation: orb-drift-b 32s var(--ease-out) infinite alternate;
+}
+
+@keyframes orb-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(9vmax, 6vmax, 0) scale(1.12);
+  }
+}
+
+@keyframes orb-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(-8vmax, -5vmax, 0) scale(0.96);
+  }
+}
+
+/* ---------------- 通用动效原子 ---------------- */
+
+/* 入场：上浮显形（列表逐项 stagger 由 --i 控制） */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* 渐变文字（品牌标题用） */
+.text-gradient {
+  background: linear-gradient(100deg, var(--text) 20%, var(--accent) 55%, var(--accent-2) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------------- 兼容层 ---------------- */
 
 button {
   font-family: inherit;
@@ -53,11 +171,22 @@ a {
   color: var(--accent);
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .stage-orbs::before,
+  .stage-orbs::after {
+    animation: none;
   }
 }

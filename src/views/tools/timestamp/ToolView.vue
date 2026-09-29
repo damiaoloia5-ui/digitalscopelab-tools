@@ -50,46 +50,23 @@ function useNow(unit: 's' | 'ms'): void {
 </script>
 
 <template>
-  <ToolShell
-    v-model:input="input"
-    v-model:output="output"
-    :tool="tool"
-    :locale="locale"
-  >
+  <ToolShell v-model:input="input" v-model:output="output" :tool="tool" :locale="locale">
     <template #params>
       <div class="ts__now">
         <span class="ts__now-title">{{ t.nowTitle[locale] }}:</span>
-        <button
-          type="button"
-          class="ts__now-btn"
-          :title="String(now.s)"
-          @click="useNow('s')"
-        >
+        <button type="button" class="ts__now-btn" :title="String(now.s)" @click="useNow('s')">
           {{ now.s }} <small>({{ t.seconds[locale] }})</small>
         </button>
-        <button
-          type="button"
-          class="ts__now-btn"
-          :title="String(now.ms)"
-          @click="useNow('ms')"
-        >
+        <button type="button" class="ts__now-btn" :title="String(now.ms)" @click="useNow('ms')">
           {{ now.ms }} <small>({{ t.milliseconds[locale] }})</small>
         </button>
       </div>
     </template>
 
-    <p
-      v-if="errorText !== null"
-      class="ts__error"
-      role="alert"
-      data-testid="timestamp-error"
-    >
+    <p v-if="errorText !== null" class="ts__error" role="alert" data-testid="timestamp-error">
       {{ errorText }}
     </p>
-    <p
-      v-if="parsed.ok && parsed.unit !== null"
-      class="ts__unit"
-    >
+    <p v-if="parsed.ok && parsed.unit !== null" class="ts__unit">
       {{ locale === 'zh' ? '识别为' : 'Detected' }}:
       {{ parsed.unit === 's' ? t.seconds[locale] : t.milliseconds[locale] }}
     </p>

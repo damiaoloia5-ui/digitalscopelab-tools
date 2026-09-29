@@ -1,14 +1,14 @@
 {
   "schemaVersion": "mimosa-hook-status/v1",
-  "recordedAt": "2026-09-29T11:07:06.677Z",
+  "recordedAt": "2026-09-29T12:07:05.142Z",
   "sessionId": "sess_a48829f3-a4c0-4560-bbca-639684000a29",
   "event": "PostToolUse",
   "toolName": "Edit",
-  "file": "D:\\AIProjects\\DigitalScopeLab\\apps\\digitalscopelab-admin\\apps\\admin-web\\src\\registry\\navigation.test.ts",
-  "outcome": "inconclusive",
-  "coverage": "partial",
+  "file": "src/views/HomeView.vue",
+  "outcome": "clear",
+  "coverage": "complete",
   "findingCount": 0,
-  "durationMs": 7,
+  "durationMs": 8,
   "hostState": "hook_complete",
   "reportHint": ".mimosa/reports/"
 }

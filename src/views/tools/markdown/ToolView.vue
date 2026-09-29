@@ -44,36 +44,20 @@ function loadExample(): void {
 </script>
 
 <template>
-  <ToolShell
-    v-model:input="input"
-    v-model:output="output"
-    :tool="tool"
-    :locale="locale"
-  >
+  <ToolShell v-model:input="input" v-model:output="output" :tool="tool" :locale="locale">
     <template #params>
-      <button
-        type="button"
-        class="md__example"
-        @click="loadExample"
-      >
+      <button type="button" class="md__example" @click="loadExample">
         {{ locale === 'zh' ? '示例文档' : 'Example document' }}
       </button>
     </template>
 
-    <section
-      v-if="input.trim().length > 0"
-      class="md-preview"
-      data-testid="markdown-preview"
-    >
+    <section v-if="input.trim().length > 0" class="md-preview" data-testid="markdown-preview">
       <p class="md-preview__label">
         {{ t.preview[locale] }}
       </p>
       <!-- v-html 消费点：内容来自 renderMarkdown（全量转义 + 白名单标签 + URL 过滤）；
            XSS 回归套件（markdown.xss.test.ts 十项攻击面）为此 sink 的守卫 -->
-      <div
-        class="md-preview__body"
-        v-html="renderedHtml"
-      />
+      <div class="md-preview__body" v-html="renderedHtml" />
       <p class="md-preview__note">
         {{ t.note[locale] }}
       </p>

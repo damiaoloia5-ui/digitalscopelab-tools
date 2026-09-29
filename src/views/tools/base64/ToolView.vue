@@ -29,49 +29,23 @@ const t = {
 </script>
 
 <template>
-  <ToolShell
-    v-model:input="input"
-    v-model:output="output"
-    :tool="tool"
-    :locale="locale"
-  >
+  <ToolShell v-model:input="input" v-model:output="output" :tool="tool" :locale="locale">
     <template #params>
       <div class="b64__controls">
         <label class="b64__mode">
-          <input
-            v-model="mode"
-            type="radio"
-            value="encode"
-            name="b64-mode"
-          >
+          <input v-model="mode" type="radio" value="encode" name="b64-mode" />
           {{ t.encode[locale] }}
         </label>
         <label class="b64__mode">
-          <input
-            v-model="mode"
-            type="radio"
-            value="decode"
-            name="b64-mode"
-          >
+          <input v-model="mode" type="radio" value="decode" name="b64-mode" />
           {{ t.decode[locale] }}
         </label>
-        <label
-          v-if="mode === 'encode'"
-          class="b64__safe"
-        >
-          <input
-            v-model="urlSafe"
-            type="checkbox"
-          > {{ t.urlSafe[locale] }}
+        <label v-if="mode === 'encode'" class="b64__safe">
+          <input v-model="urlSafe" type="checkbox" /> {{ t.urlSafe[locale] }}
         </label>
       </div>
     </template>
-    <p
-      v-if="errorText !== null"
-      class="b64__error"
-      role="alert"
-      data-testid="base64-error"
-    >
+    <p v-if="errorText !== null" class="b64__error" role="alert" data-testid="base64-error">
       {{ errorText }}
     </p>
   </ToolShell>
