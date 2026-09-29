@@ -31,8 +31,13 @@ export interface ToolDefinition {
   seoTitleEn: string
 }
 
-const COMMON_PRIVACY_ZH = '所有数据处理全程在你的浏览器本地完成，不会上传到任何服务器。'
-const COMMON_PRIVACY_EN = 'All processing happens locally in your browser — nothing is uploaded.'
+/** §18 精确隐私承诺：说「输入内容」，不说「整站零请求」（页面/静态资源分发与
+ *  未来服务端聚合访问统计与「输入不上传」不冲突；运行时出站连接仍为 0——
+ *  CSP connect-src 'none' 与 egress 测试继续证明 USER INPUT EGRESS = 0）。 */
+const COMMON_PRIVACY_ZH =
+  '你在工具中输入的内容仅在浏览器本地处理，不会上传至 DigitalScopeLab 服务器。'
+const COMMON_PRIVACY_EN =
+  'Your tool input is processed entirely in your browser and is never sent to DigitalScopeLab servers.'
 
 export const TOOL_REGISTRY: ToolDefinition[] = [
   {

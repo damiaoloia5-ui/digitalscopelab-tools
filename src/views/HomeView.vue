@@ -35,8 +35,8 @@ const total = computed(() => grouped.value.reduce((sum, g) => sum + g.tools.leng
 const t = {
   title: { zh: '开发者工具箱', en: 'Developer Toolbox' },
   subtitle: {
-    zh: '8 个常用工具 · 全部浏览器本地执行 · 数据不上传',
-    en: '8 tools · all local in your browser · nothing uploaded',
+    zh: '8 个常用工具 · 全部浏览器本地执行 · 输入不上传',
+    en: '8 tools · all local in your browser · your input never uploaded',
   },
   searchPlaceholder: {
     zh: '搜索工具（JSON / JWT / cron…）',
@@ -46,8 +46,8 @@ const t = {
   noResults: { zh: '没有匹配的工具', en: 'No matching tools' },
   open: { zh: '打开', en: 'Open' },
   privacyFooter: {
-    zh: '所有数据处理全程在你的浏览器本地完成，不会上传到任何服务器。',
-    en: 'All processing happens locally in your browser — nothing is uploaded.',
+    zh: '你在工具中输入的内容仅在浏览器本地处理，不会上传至 DigitalScopeLab 服务器。',
+    en: 'Your tool input is processed entirely in your browser and is never sent to DigitalScopeLab servers.',
   },
 }
 </script>

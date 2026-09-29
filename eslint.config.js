@@ -49,4 +49,18 @@ export default defineConfigWithVueTs(
       'vue/multi-word-component-names': 'off',
     },
   },
+  {
+    // B7 浏览器验收脚本（Playwright：Node 进程内驱动浏览器）需要 Node + 浏览器
+    // 两套全局——仅对 tests/*.mjs 生效，源码的网络 API 全禁规则不受影响。
+    files: ['tests/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        window: 'readonly',
+        document: 'readonly',
+        navigator: 'readonly',
+      },
+    },
+  },
 )
