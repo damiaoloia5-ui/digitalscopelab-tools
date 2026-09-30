@@ -138,12 +138,9 @@ const t = {
   padding: 30px 30px 34px;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background:
-    radial-gradient(420px circle at var(--mx) var(--my), rgb(53 99 233 / 0.07), transparent 70%),
-    var(--surface-veiled);
+  background: var(--surface-veiled);
   backdrop-filter: blur(6px);
   overflow: hidden;
-  transition: background var(--dur-slow) linear;
 }
 
 /* 聚光揭示的亮网格层（mask 限定在光标周围） */
@@ -151,7 +148,9 @@ const t = {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: var(--grid-lit);
+  background-image:
+    radial-gradient(420px circle at var(--mx) var(--my), rgb(53 99 233 / 0.08), transparent 70%),
+    var(--grid-lit);
   background-size: var(--grid-size) var(--grid-size);
   -webkit-mask-image: radial-gradient(
     240px circle at var(--mx) var(--my),
@@ -160,6 +159,9 @@ const t = {
   );
   mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000 0%, transparent 100%);
   pointer-events: none;
+  /* 指针进入亮起、离开淡出（--spot-o 由 use-pointer-glow 驱动；缺省 0） */
+  opacity: var(--spot-o, 0);
+  transition: opacity 0.4s var(--ease-out);
 }
 
 .home__hero > * {

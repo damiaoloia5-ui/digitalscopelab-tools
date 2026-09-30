@@ -44,9 +44,7 @@ usePointerGlow({ target: stageEl })
   margin: 20px 0;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background:
-    radial-gradient(360px circle at var(--mx) var(--my), rgb(53 99 233 / 0.06), transparent 70%),
-    var(--surface-veiled);
+  background: var(--surface-veiled);
   backdrop-filter: blur(6px);
   overflow: hidden;
 }
@@ -55,7 +53,9 @@ usePointerGlow({ target: stageEl })
   content: '';
   position: absolute;
   inset: 0;
-  background-image: var(--grid-lit);
+  background-image:
+    radial-gradient(360px circle at var(--mx) var(--my), rgb(53 99 233 / 0.07), transparent 70%),
+    var(--grid-lit);
   background-size: var(--grid-size) var(--grid-size);
   -webkit-mask-image: radial-gradient(
     300px circle at var(--mx) var(--my),
@@ -64,6 +64,8 @@ usePointerGlow({ target: stageEl })
   );
   mask-image: radial-gradient(300px circle at var(--mx) var(--my), #000 0%, transparent 100%);
   pointer-events: none;
+  opacity: var(--spot-o, 0);
+  transition: opacity 0.4s var(--ease-out);
 }
 
 .nf > * {

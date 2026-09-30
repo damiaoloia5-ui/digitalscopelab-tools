@@ -41,12 +41,20 @@ export function usePointerGlow({ target }: PointerGlowOptions): void {
       const rect = el.getBoundingClientRect()
       nextX = ((event.clientX - rect.left) / rect.width) * 100
       nextY = ((event.clientY - rect.top) / rect.height) * 100
+      el.style.setProperty('--spot-o', '1')
       if (frame === 0) frame = requestAnimationFrame(apply)
     }
 
+    /** 指针离开：光斑淡出（--spot-o 由聚光层 CSS 消费；初始缺省 0 = 隐藏） */
+    const onLeave = (): void => {
+      el.style.setProperty('--spot-o', '0')
+    }
+
     el.addEventListener('pointermove', onMove, { passive: true })
+    el.addEventListener('pointerleave', onLeave, { passive: true })
     unbind = () => {
       el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerleave', onLeave)
       if (frame !== 0) cancelAnimationFrame(frame)
     }
   })
