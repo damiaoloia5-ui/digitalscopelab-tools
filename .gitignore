@@ -6,3 +6,6 @@ dist/
 coverage/
 test-results/
 playwright-report/
+
+# Mimosa 会话状态（工具运行产物，不入库）
+.mimosa/
