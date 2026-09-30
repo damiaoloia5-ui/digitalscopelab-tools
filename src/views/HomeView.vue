@@ -106,9 +106,9 @@ const t = {
         <RouterLink
           v-for="(tool, index) in group.tools"
           :key="tool.id"
+          v-tilt
           :to="`/tools/${tool.slug}`"
           class="home__card rise-in"
-          v-tilt
           :data-testid="`tool-card-${tool.id}`"
           :style="{ '--i': index + 1 }"
         >

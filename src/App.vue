@@ -192,7 +192,9 @@ const t = {
       />
       <nav class="app__drawer-nav" :aria-label="t.drawerTitle[locale]">
         <section v-for="group in drawerGroups" :key="group.key" class="app__drawer-group">
-          <p class="app__drawer-group-label">{{ group.label }}</p>
+          <p class="app__drawer-group-label">
+            {{ group.label }}
+          </p>
           <RouterLink
             v-for="tool in group.tools"
             :key="tool.id"

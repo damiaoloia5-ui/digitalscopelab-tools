@@ -34,7 +34,8 @@ export default defineConfigWithVueTs(
         },
         {
           name: 'EventSource',
-          message: 'TOOLS-PRIVACY: EventSource is forbidden — all processing must be browser-local.',
+          message:
+            'TOOLS-PRIVACY: EventSource is forbidden — all processing must be browser-local.',
         },
       ],
       'no-restricted-syntax': [
