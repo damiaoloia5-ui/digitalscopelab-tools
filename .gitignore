@@ -9,3 +9,6 @@ playwright-report/
 
 # Mimosa 会话状态（工具运行产物，不入库）
 .mimosa/
+
+# 本仓为 npm 管理（package-lock.json）；误跑 pnpm 生成的锁文件不入库
+pnpm-lock.yaml
