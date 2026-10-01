@@ -51,10 +51,6 @@ const t = {
     en: 'Try another keyword, or clear the filter to see all 8 tools.',
   },
   open: { zh: '打开', en: 'Open' },
-  privacyFooter: {
-    zh: '你在工具中输入的内容仅在浏览器本地处理，不会上传至服务器。',
-    en: 'Your input is processed entirely in your browser and never uploaded.',
-  },
 }
 </script>
 
@@ -94,8 +90,7 @@ const t = {
             <dd class="home__stat-value">00</dd>
           </div>
         </dl>
-
-        <p class="home__privacy">🔒 {{ t.privacyFooter[locale] }}</p>
+        <!-- 查验 #2：左下隐私说明对用户无行动价值，已移除（统计行的「00 上传」本身已传达） -->
       </aside>
 
       <!-- 右栏：命令条 + 行式索引 -->
@@ -158,29 +153,27 @@ const t = {
 </template>
 
 <style scoped>
-/* ---------------- 双栏命令索引板（水平基线纹理，非点阵网格） ---------------- */
+/* ---------------- 双栏命令索引板（查验 #2：去背景横线，纯净版面） ---------------- */
+
+/* grid 子项 min-width:0——行内 nowrap 描述的 min-content 不再把整栏撑出屏 */
+.home__index {
+  min-width: 0;
+}
 
 .home__board {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 26px;
-  max-width: 1060px;
+  gap: 34px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 30px 22px 60px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 55px,
-    var(--border) 55px,
-    var(--border) 56px
-  );
+  padding: 38px 24px 72px;
 }
 
 @media (min-width: 900px) {
   .home__board {
     grid-template-columns: 300px minmax(0, 1fr);
-    gap: 44px;
-    padding-top: 48px;
+    gap: 56px;
+    padding-top: 56px;
   }
 }
 
@@ -195,6 +188,7 @@ const t = {
   border-left: 3px solid var(--accent);
   padding-left: 18px;
   min-height: 320px;
+  min-width: 0;
 }
 
 .home__kicker {
@@ -203,7 +197,7 @@ const t = {
   gap: 7px;
   margin: 0 0 14px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -230,52 +224,43 @@ const t = {
 }
 
 .home__title {
-  font-size: clamp(28px, 4vw, 38px);
+  font-size: clamp(30px, 4vw, 40px);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.12;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .home__subtitle {
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.75;
   color: var(--text-secondary);
-  margin: 0 0 22px;
+  margin: 0 0 26px;
   max-width: 26em;
 }
 
 /* mono 统计行（数字大写衬线感，呼应"本地执行 0 上传"承诺） */
 .home__stats {
   display: flex;
-  gap: 28px;
-  margin: 0 0 26px;
+  gap: 32px;
+  margin: 0 0 30px;
 }
 
 .home__stat-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .home__stat-value {
-  margin: 2px 0 0;
+  margin: 3px 0 0;
   font-family: var(--font-mono);
-  font-size: 30px;
+  font-size: 34px;
   font-weight: 700;
   line-height: 1;
   color: var(--accent);
-}
-
-.home__privacy {
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px dashed var(--border);
-  font-size: 11.5px;
-  line-height: 1.7;
-  color: var(--text-muted);
 }
 
 /* ---------------- 右栏：命令条 + 行式索引 ---------------- */
@@ -287,7 +272,7 @@ const t = {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
-  padding: 10px 14px;
+  padding: 12px 16px;
   box-shadow: 0 2px 10px rgb(15 23 42 / 0.04);
 }
 
@@ -310,7 +295,7 @@ const t = {
   outline: none;
   background: transparent;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   color: inherit;
 }
 
@@ -320,7 +305,7 @@ const t = {
 
 .home__cmd-count {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-muted);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -330,9 +315,9 @@ const t = {
 }
 
 .home__empty {
-  margin: 26px 0 0;
-  padding: 26px 4px;
-  font-size: 13px;
+  margin: 30px 0 0;
+  padding: 28px 4px;
+  font-size: 15px;
   color: var(--text-secondary);
 }
 
@@ -342,7 +327,7 @@ const t = {
   border: none;
   background: none;
   padding: 0;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--accent);
   cursor: pointer;
 }
@@ -353,16 +338,16 @@ const t = {
 
 /* 分组头：文字 + 伸展规线（目录页气质） */
 .home__group {
-  margin-top: 26px;
+  margin-top: 34px;
 }
 
 .home__group-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -386,8 +371,8 @@ const t = {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 13px 10px 13px 4px;
+  gap: 18px;
+  padding: 17px 12px 17px 6px;
   border-bottom: 1px solid var(--border);
   text-decoration: none;
   color: inherit;
@@ -418,7 +403,7 @@ const t = {
 
 .home__row-no {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-muted);
   width: 22px;
@@ -435,13 +420,13 @@ const t = {
 }
 
 .home__row-name {
-  font-size: 14.5px;
+  font-size: 16.5px;
   font-weight: 650;
   letter-spacing: -0.01em;
 }
 
 .home__row-desc {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -455,7 +440,7 @@ const t = {
   gap: 5px;
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-muted);
   transition: color 0.2s var(--ease-out);
 }

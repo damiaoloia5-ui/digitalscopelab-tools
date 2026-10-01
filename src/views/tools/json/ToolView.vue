@@ -96,7 +96,7 @@ function loadExample(): void {
 
 .json__mode,
 .json__sort {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text-secondary);
   display: inline-flex;
   gap: 5px;
@@ -107,7 +107,7 @@ function loadExample(): void {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   padding: 3px 10px;
   cursor: pointer;
   color: var(--text-secondary);
@@ -121,14 +121,14 @@ function loadExample(): void {
   color: var(--danger);
   border-radius: var(--radius);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-family: var(--font-mono);
 }
 
 .json__valid {
   margin-top: 12px;
   color: var(--success);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 </style>

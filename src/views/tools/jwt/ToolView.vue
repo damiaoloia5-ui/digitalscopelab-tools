@@ -91,7 +91,7 @@ function loadExample(): void {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   padding: 3px 10px;
   cursor: pointer;
   color: var(--text-secondary);
@@ -105,7 +105,7 @@ function loadExample(): void {
   color: #92400e;
   border-radius: var(--radius);
   padding: 10px 14px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -116,19 +116,19 @@ function loadExample(): void {
   color: var(--danger);
   border-radius: var(--radius);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .jwt__claims {
   margin-top: 14px;
   border-collapse: collapse;
   width: 100%;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .jwt__claims th {
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);

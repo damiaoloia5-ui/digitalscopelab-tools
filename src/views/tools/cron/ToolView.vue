@@ -80,7 +80,7 @@ const EXAMPLES = ['*/15 * * * *', '0 9 * * 1-5', '30 2 1 * *', '0 0 * * 0', '*/3
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 13px;
   font-family: var(--font-mono);
   padding: 2px 10px;
   cursor: pointer;
@@ -94,7 +94,7 @@ const EXAMPLES = ['*/15 * * * *', '0 9 * * 1-5', '30 2 1 * *', '0 0 * * 0', '*/3
 
 .cron__dialect {
   margin-top: 12px;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -105,7 +105,7 @@ const EXAMPLES = ['*/15 * * * *', '0 9 * * 1-5', '30 2 1 * *', '0 0 * * 0', '*/3
   color: var(--danger);
   border-radius: var(--radius);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-family: var(--font-mono);
 }
 </style>

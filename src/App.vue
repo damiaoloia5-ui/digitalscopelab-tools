@@ -247,7 +247,7 @@ const t = {
 }
 
 .app__brand {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: #1f2d3d;
   text-decoration: none;
@@ -268,7 +268,7 @@ const t = {
 
 .app__nav-link {
   position: relative;
-  font-size: 12.5px;
+  font-size: 14px;
   color: #475569;
   text-decoration: none;
   padding: 5px 10px;
@@ -305,7 +305,7 @@ const t = {
   border: 1px solid #dfe4ec;
   background: #fafbfd;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13.5px;
   padding: 4px 11px;
   cursor: pointer;
   color: #475569;
@@ -352,14 +352,14 @@ const t = {
 }
 
 .app__privacy {
-  font-size: 12.5px;
+  font-size: 14px;
   color: #1f7a5c;
   font-weight: 600;
   margin: 0 0 4px;
 }
 
 .app__meta {
-  font-size: 11.5px;
+  font-size: 13px;
   color: #94a3b8;
   margin: 0;
 }
@@ -424,7 +424,7 @@ const t = {
 }
 
 .app__drawer-brand {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: #1f2d3d;
 }
@@ -441,7 +441,7 @@ const t = {
   border-radius: 6px;
   background: #fafbfd;
   color: #475569;
-  font-size: 13px;
+  font-size: 14.5px;
   cursor: pointer;
 }
 
@@ -450,7 +450,7 @@ const t = {
   padding: 9px 12px;
   border: 1px solid #dfe4ec;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .app__drawer-search:focus {
@@ -471,7 +471,7 @@ const t = {
 
 .app__drawer-group-label {
   margin: 0 0 4px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.05em;
   color: #94a3b8;
@@ -482,7 +482,7 @@ const t = {
   display: block;
   padding: 9px 10px;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: #334155;
   text-decoration: none;
 }
@@ -500,7 +500,7 @@ const t = {
 
 .app__drawer-empty {
   margin: 8px 0;
-  font-size: 13px;
+  font-size: 14.5px;
   color: #94a3b8;
 }
 

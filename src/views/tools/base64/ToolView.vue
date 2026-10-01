@@ -61,7 +61,7 @@ const t = {
 
 .b64__mode,
 .b64__safe {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text-secondary);
   display: inline-flex;
   gap: 5px;
@@ -75,6 +75,6 @@ const t = {
   color: var(--danger);
   border-radius: var(--radius);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 </style>

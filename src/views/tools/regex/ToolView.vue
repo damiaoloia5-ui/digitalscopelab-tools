@@ -110,7 +110,7 @@ const t = {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 4px 10px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-family: var(--font-mono);
 }
 
@@ -119,7 +119,7 @@ const t = {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 4px 8px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-family: var(--font-mono);
   text-align: center;
 }
@@ -131,13 +131,13 @@ const t = {
   color: var(--danger);
   border-radius: var(--radius);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-family: var(--font-mono);
 }
 
 .rx__meta {
   margin-top: 12px;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
@@ -153,7 +153,7 @@ const t = {
   background: var(--surface);
   padding: 12px 14px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.7;
   word-break: break-all;
 }

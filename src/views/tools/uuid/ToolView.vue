@@ -81,7 +81,7 @@ function regenerate(): void {
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text-secondary);
 }
 
@@ -96,7 +96,7 @@ function regenerate(): void {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 3px 8px;
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .uuid__mode,
@@ -116,7 +116,7 @@ function regenerate(): void {
   background: var(--accent);
   color: #fff;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   padding: 4px 12px;
   cursor: pointer;

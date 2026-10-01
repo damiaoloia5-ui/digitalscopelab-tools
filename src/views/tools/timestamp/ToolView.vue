@@ -79,7 +79,7 @@ function useNow(unit: 's' | 'ms'): void {
   gap: 10px;
   align-items: center;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .ts__now-title {
@@ -90,7 +90,7 @@ function useNow(unit: 's' | 'ms'): void {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-family: var(--font-mono);
   padding: 3px 10px;
   cursor: pointer;
@@ -109,12 +109,12 @@ function useNow(unit: 's' | 'ms'): void {
   color: var(--danger);
   border-radius: var(--radius);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 .ts__unit {
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text-secondary);
 }
 </style>

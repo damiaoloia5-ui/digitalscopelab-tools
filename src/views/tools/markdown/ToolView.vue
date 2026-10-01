@@ -72,7 +72,7 @@ function loadExample(): void {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   padding: 3px 10px;
   cursor: pointer;
   color: var(--text-secondary);
@@ -88,7 +88,7 @@ function loadExample(): void {
 }
 
 .md-preview__label {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -98,7 +98,7 @@ function loadExample(): void {
 
 .md-preview__note {
   margin: 14px 0 0;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--success);
 }
 
@@ -122,7 +122,7 @@ function loadExample(): void {
 }
 
 .md-preview__body :deep(.md__p) {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
   margin: 0.4em 0;
 }
@@ -131,13 +131,13 @@ function loadExample(): void {
 .md-preview__body :deep(.md__ol) {
   padding-left: 22px;
   margin: 0.4em 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
 .md-preview__body :deep(.md__code) {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 14px;
   background: #f1f5f9;
   border-radius: 4px;
   padding: 1px 5px;
@@ -149,7 +149,7 @@ function loadExample(): void {
   border-radius: var(--radius);
   padding: 12px 14px;
   overflow-x: auto;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.6;
 }
 

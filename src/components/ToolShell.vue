@@ -160,7 +160,7 @@ function useOutputAsInput(): void {
 }
 
 .shell__desc {
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--text-secondary);
   margin: 0 0 8px;
 }
@@ -169,7 +169,7 @@ function useOutputAsInput(): void {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--success);
   font-weight: 600;
   margin: 0;
@@ -226,7 +226,7 @@ function useOutputAsInput(): void {
 }
 
 .shell__label {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.06em;
   color: var(--text-muted);
@@ -242,7 +242,7 @@ function useOutputAsInput(): void {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-secondary);
   padding: 3px 11px;
   cursor: pointer;
@@ -269,7 +269,7 @@ function useOutputAsInput(): void {
   background: var(--accent);
   color: #fff;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   padding: 3px 13px;
   cursor: pointer;
@@ -313,7 +313,7 @@ function useOutputAsInput(): void {
   outline: none;
   resize: vertical;
   padding: 12px;
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.6;
   min-height: 240px;
   background: transparent;
@@ -325,7 +325,7 @@ function useOutputAsInput(): void {
   display: block;
   padding: 12px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.6;
   overflow: auto;
   white-space: pre-wrap;
@@ -341,6 +341,6 @@ function useOutputAsInput(): void {
   gap: 10px;
   flex-wrap: wrap;
   align-items: center;
-  font-size: 12px;
+  font-size: 13.5px;
 }
 </style>
