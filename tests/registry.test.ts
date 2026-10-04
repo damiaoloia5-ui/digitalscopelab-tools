@@ -10,8 +10,8 @@ import { searchTools, TOOL_REGISTRY, toolBySlug, toolsByCategory } from '../src/
  */
 
 describe('registry 单源', () => {
-  it('8 个工具全部注册（D8 精确集）', () => {
-    expect(TOOL_REGISTRY).toHaveLength(8)
+  it('11 个工具全部注册（D8 精确集 + V2 三件）', () => {
+    expect(TOOL_REGISTRY).toHaveLength(11)
     expect(TOOL_REGISTRY.map((t) => t.id)).toEqual([
       'json',
       'jwt',
@@ -21,12 +21,15 @@ describe('registry 单源', () => {
       'markdown',
       'timestamp',
       'cron',
+      'yaml',
+      'url',
+      'hash',
     ])
   })
 
   it('slug 唯一（路由无冲突）', () => {
     const slugs = TOOL_REGISTRY.map((t) => t.slug)
-    expect(new Set(slugs).size).toBe(8)
+    expect(new Set(slugs).size).toBe(11)
   })
 
   it('每个工具：双语名称/描述/SEO 标题/隐私注记/关键词齐全', () => {
@@ -55,10 +58,12 @@ describe('registry 单源', () => {
     expect(searchTools('令牌').map((t) => t.id)).toContain('jwt')
     expect(searchTools('时间戳').map((t) => t.id)).toContain('timestamp')
     expect(searchTools('cron').map((t) => t.id)).toContain('cron')
+    expect(searchTools('yaml').map((t) => t.id)).toContain('yaml')
+    expect(searchTools('散列').map((t) => t.id)).toContain('hash')
   })
 
   it('搜索：空查询返回全部', () => {
-    expect(searchTools('')).toHaveLength(8)
+    expect(searchTools('')).toHaveLength(11)
   })
 
   it('分类分组：5 类全覆盖', () => {
@@ -66,7 +71,7 @@ describe('registry 单源', () => {
     expect(groups.size).toBe(5)
     let total = 0
     for (const tools of groups.values()) total += tools.length
-    expect(total).toBe(8)
+    expect(total).toBe(11)
   })
 
   it('相关工具引用有效（无死链 id）', () => {

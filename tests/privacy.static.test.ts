@@ -24,6 +24,9 @@ const SRC_FILES = [
   'src/tools/markdown/markdown.core.ts',
   'src/tools/timestamp/timestamp.core.ts',
   'src/tools/cron/cron.core.ts',
+  'src/tools/yaml/yaml.core.ts',
+  'src/tools/url/url.core.ts',
+  'src/tools/hash/hash.core.ts',
 ]
 
 const NETWORK_PATTERNS: Array<{ pattern: RegExp; label: string }> = [

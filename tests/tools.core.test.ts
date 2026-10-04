@@ -6,6 +6,9 @@ import { generateUuids, uuidV7 } from '../src/tools/uuid/uuid.core'
 import { highlightSegments, testRegex } from '../src/tools/regex/regex.core'
 import { parseTimestamp, viewTimestamp } from '../src/tools/timestamp/timestamp.core'
 import { nextRuns, parseCron } from '../src/tools/cron/cron.core'
+import { jsonToYaml, yamlToJson } from '../src/tools/yaml/yaml.core'
+import { parseUrl, transformUrl } from '../src/tools/url/url.core'
+import { computeHashes, crc32Hex } from '../src/tools/hash/hash.core'
 
 describe('Base64 core', () => {
   it('UTF-8 编码：中文往返', () => {
@@ -254,5 +257,155 @@ describe('Cron core', () => {
     const from = new Date('2026-09-25T10:00:00Z') // 周五 10:00 UTC
     const runs = nextRuns(result.fields, 1, from)
     expect(runs[0]!.date.getUTCDay()).toBe(1) // 周一
+  })
+})
+
+describe('YAML core（V2）', () => {
+  it('典型配置：嵌套映射/序列/类型推断/注释往返', () => {
+    const yaml = [
+      '# 服务配置',
+      'name: digital-tools',
+      'replicas: 2',
+      'ratio: 0.85',
+      'enabled: true',
+      'owner:',
+      '  team: platform',
+      '  contacts:',
+      '    - alice',
+      '    - bob',
+      'features: [fast, safe]',
+      'labels: { tier: web, az: 1 }',
+      'note: |',
+      '  第一行',
+      '  第二行',
+    ].join('\n')
+    const result = yamlToJson(yaml)
+    expect(result.ok).toBe(true)
+    const value = JSON.parse(result.output) as Record<string, unknown>
+    expect(value['name']).toBe('digital-tools')
+    expect(value['replicas']).toBe(2)
+    expect(value['ratio']).toBe(0.85)
+    expect(value['enabled']).toBe(true)
+    expect(value['owner']).toEqual({ team: 'platform', contacts: ['alice', 'bob'] })
+    expect(value['features']).toEqual(['fast', 'safe'])
+    expect(value['labels']).toEqual({ tier: 'web', az: 1 })
+    expect(value['note']).toBe('第一行\n第二行\n')
+  })
+
+  it('序列内联映射：- key: value 续行', () => {
+    const result = yamlToJson('items:\n  - id: 1\n    name: a\n  - id: 2\n    name: b')
+    expect(result.ok).toBe(true)
+    expect(JSON.parse(result.output)).toEqual({
+      items: [
+        { id: 1, name: 'a' },
+        { id: 2, name: 'b' },
+      ],
+    })
+  })
+
+  it('双引号转义与单引号 escape', () => {
+    const result = yamlToJson("a: \"x\\n\\ty\"\nb: 'it''s'")
+    expect(result.ok).toBe(true)
+    expect(JSON.parse(result.output)).toEqual({ a: 'x\n\ty', b: "it's" })
+  })
+
+  it('错误带行号：Tab 缩进 / 未闭合引号 / 多文档', () => {
+    const tab = yamlToJson('a:\n\tb: 1')
+    expect(tab.ok).toBe(false)
+    expect(tab.error).toContain('Tab')
+    const unclosed = yamlToJson('a: "abc')
+    expect(unclosed.ok).toBe(false)
+    expect(unclosed.error).toContain('未闭合')
+    const multidoc = yamlToJson('---\na: 1')
+    expect(multidoc.ok).toBe(false)
+    expect(multidoc.error).toContain('多文档')
+  })
+
+  it('JSON → YAML：往返一致（需引号与特殊值安全）', () => {
+    const value = {
+      name: 'needs: quote',
+      count: 3,
+      flag: false,
+      empty: '',
+      list: [1, 'two', { deep: true }],
+      nested: { a: [{ x: 1 }] },
+    }
+    const yamlResult = jsonToYaml(JSON.stringify(value))
+    expect(yamlResult.ok).toBe(true)
+    const back = yamlToJson(yamlResult.output)
+    expect(back.ok).toBe(true)
+    expect(JSON.parse(back.output)).toEqual(value)
+  })
+
+  it('JSON → YAML：布尔/空值样字符串强制加引号（防语义漂移）', () => {
+    const result = jsonToYaml('{"looks": "true", "num": "42"}')
+    expect(result.ok).toBe(true)
+    expect(result.output).toContain('looks: "true"')
+    expect(result.output).toContain('num: "42"')
+  })
+})
+
+describe('URL core（V2）', () => {
+  it('组件档与 URI 档的保留字符差异 + 双向往返', () => {
+    const input = 'https://a.com/p?a=b c#d'
+    const component = transformUrl(input, 'encode-component')
+    const uri = transformUrl(input, 'encode-uri')
+    expect(component.ok).toBe(true)
+    expect(uri.ok).toBe(true)
+    expect(uri.output).toContain('https://a.com/p?a=b%20c#d')
+    const componentBack = transformUrl(component.output, 'decode-component')
+    const uriBack = transformUrl(uri.output, 'decode-uri')
+    expect(componentBack.output).toBe(input)
+    expect(uriBack.output).toBe(input)
+  })
+
+  it('非法百分号编码：诚实报错', () => {
+    const result = transformUrl('%zz', 'decode-component')
+    expect(result.ok).toBe(false)
+    expect(result.error).toContain('解码失败')
+  })
+
+  it('结构解析：协议/主机/端口/路径/参数/锚点', () => {
+    const result = parseUrl('https://example.com:8443/a/b?x=1&y=%E4%B8%AD#top')
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    const map = new Map(result.parts!.map((part) => [part.labelZh, part.value]))
+    expect(map.get('协议')).toBe('https:')
+    expect(map.get('主机')).toBe('example.com')
+    expect(map.get('端口')).toBe('8443')
+    expect(map.get('路径')).toBe('/a/b')
+    expect(map.get('查询参数')).toContain('x = 1')
+    expect(map.get('查询参数')).toContain('y = 中')
+    expect(map.get('锚点')).toBe('#top')
+  })
+
+  it('相对地址：明确报错（需要协议）', () => {
+    const result = parseUrl('example.com/path')
+    expect(result.ok).toBe(false)
+    expect(result.error).toContain('协议')
+  })
+})
+
+describe('Hash core（V2）', () => {
+  it('空输入直接返回空输出', async () => {
+    const empty = await computeHashes('')
+    expect(empty.ok).toBe(true)
+    expect(empty.output).toBe('')
+  })
+
+  it('SHA-1/SHA-256 已知答案（"abc"）+ 全算法清单输出', async () => {
+    const result = await computeHashes('abc')
+    expect(result.ok).toBe(true)
+    expect(result.output).toContain('SHA-1')
+    expect(result.output).toContain('a9993e364706816aba3e25717850c26c9cd0d89d')
+    expect(result.output).toContain(
+      'SHA-256 : ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    )
+    expect(result.output).toContain('SHA-512')
+    expect(result.output).toContain('CRC-32')
+  })
+
+  it('CRC-32 已知答案（"123456789" → cbf43926）', () => {
+    expect(crc32Hex('123456789')).toBe('cbf43926')
   })
 })
