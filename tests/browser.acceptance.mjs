@@ -1,12 +1,15 @@
 /**
  * B7 浏览器验收（Playwright）——对**生产构建 preview**（vite build && vite preview）执行：
- * 1. 索引页：8 工具卡 + 搜索过滤 + 隐私行；
+ * 1. 索引页：工具卡（数量 registry 派生，防漂移）+ 搜索过滤 + 隐私行；
  * 2. 每工具页可用（代表输入→输出非空）；
  * 3. **运行时零外发证明**：工具操作期间网络请求=0（文档/静态资源 bootstrap 不计——
  *    每页加载后清空计数，仅统计"输入→计算→输出"期间的请求）；
- * 4. 390px 移动 + 404。
+ * 4. 390px 移动 + 404；
+ * 5. SEO 入口（W1-C1）：robots.txt / sitemap.xml 真实文件 + SPA fallback 保持。
  */
 import { chromium } from 'playwright'
+
+import { TOOL_REGISTRY } from '../src/registry/tools.ts'
 
 const BASE = process.env.TOOLS_BASE ?? 'http://localhost:5176'
 
@@ -31,7 +34,8 @@ context.on('request', (request) => {
   const page = await context.newPage()
   await page.goto(BASE, { waitUntil: 'networkidle' })
   const cards = await page.locator('[data-testid^="tool-card-"]').count()
-  record('索引页：8 工具卡', cards === 8, `${cards}/8`)
+  const toolCount = TOOL_REGISTRY.length
+  record('索引页：工具卡数量 = registry', cards === toolCount, `${cards}/${toolCount}`)
 
   await page.fill('[data-testid="tool-search"]', 'jwt')
   await page.waitForTimeout(300)
@@ -169,6 +173,40 @@ context.on('request', (request) => {
   await page.goto(`${BASE}/tools/nonexistent`, { waitUntil: 'networkidle' })
   const nf = await page.locator('.nf').count()
   record('404：诚实 404 页', nf === 1)
+  await page.close()
+}
+
+// ---- 5. SEO 入口（W1-C1）：robots / sitemap / SPA fallback ----
+{
+  const page = await context.newPage()
+
+  const robotsRes = await page.request.get(`${BASE}/robots.txt`)
+  const robotsText = await robotsRes.text()
+  record(
+    'robots.txt：真实文本文件（非 SPA HTML 壳）',
+    robotsRes.ok() && !robotsText.trimStart().startsWith('<'),
+    `status=${robotsRes.status()}`,
+  )
+  record(
+    'robots.txt：声明 sitemap 地址',
+    robotsText.includes('Sitemap: https://tools.digitalscopelab.com/sitemap.xml'),
+  )
+
+  const sitemapRes = await page.request.get(`${BASE}/sitemap.xml`)
+  const sitemapXml = await sitemapRes.text()
+  const urlCount = (sitemapXml.match(/<loc>/g) ?? []).length
+  record(
+    'sitemap.xml：urlset 且 URL 数 = registry + 1',
+    sitemapRes.ok() && sitemapXml.includes('<urlset') && urlCount === TOOL_REGISTRY.length + 1,
+    `urls=${urlCount}/${TOOL_REGISTRY.length + 1}`,
+  )
+
+  const missingRes = await page.request.get(`${BASE}/tools/definitely-missing`)
+  record(
+    'SPA fallback 保持：不存在路径仍由应用接管（200）',
+    missingRes.status() === 200,
+    `status=${missingRes.status()}`,
+  )
   await page.close()
 }
 

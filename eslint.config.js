@@ -64,4 +64,15 @@ export default defineConfigWithVueTs(
       },
     },
   },
+  {
+    // 构建期脚本（W1-C1 sitemap 生成：Node fs 写 dist/）需要 Node 全局——
+    // 仅对 scripts/*.mjs 生效，不触及浏览器源码的网络 API 全禁铁律。
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+      },
+    },
+  },
 )
