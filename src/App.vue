@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import { TOOL_REGISTRY } from '@/registry/tools'
 import { mobileNavGroups } from '@/registry/mobile-nav'
+import { ecoFooterGroups, ecoFooterHref, ecoFooterLabel } from '@/registry/eco-footer'
 
 const route = useRoute()
 const locale = ref<'zh' | 'en'>(
@@ -151,6 +152,20 @@ const t = {
 
     <footer class="app__footer">
       <p class="app__privacy" data-testid="privacy-line">🔒 {{ privacyLine }}</p>
+      <!-- W1.1/Task B：统一生态 Footer（契约镜像四分组；普通 <a> 非 fetch，CSP 不变） -->
+      <nav class="app__eco" :aria-label="locale === 'zh' ? '生态' : 'Ecosystem'">
+        <span v-for="group in ecoFooterGroups" :key="group.id" class="app__eco-group">
+          <span class="app__eco-label">{{ ecoFooterLabel(group, locale) }}</span>
+          <a
+            v-for="link in group.links"
+            :key="link.id"
+            :href="ecoFooterHref(link.url)"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ ecoFooterLabel(link, locale) }}</a
+          >
+        </span>
+      </nav>
       <p class="app__meta">
         {{ locale === 'zh' ? '格式化 · 编解码 · 生成 · 测试 · 转换 · ' : '' }}
         DigitalScopeLab 生态 · tools.digitalscopelab.com
@@ -356,6 +371,35 @@ const t = {
   color: #1f7a5c;
   font-weight: 600;
   margin: 0 0 4px;
+}
+
+/* W1.1/Task B：统一生态 Footer 分组行（行内换行，与生态各站同构） */
+.app__eco {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 8px 0 10px;
+  font-size: 13px;
+}
+
+.app__eco-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.app__eco-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.app__eco a {
+  color: #475569;
+  text-decoration: none;
+}
+
+.app__eco a:hover {
+  color: #3563e9;
 }
 
 .app__meta {
