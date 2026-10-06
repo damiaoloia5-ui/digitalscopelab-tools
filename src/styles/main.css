@@ -1,3 +1,4 @@
+@import "./dsl-tokens.css";
 /* DigitalScope Tools 全局样式（生态设计语言：灰阶 + 单强调色 + 1px 边框策略）
  * V2 视觉层（本地评审批准的美化轮）：蓝图网格底纹 + 环境光斑 + 排版提档。
  * 全部动效纯 CSS/本地指针变量，无网络、无采集；prefers-reduced-motion 全局降级。 */
