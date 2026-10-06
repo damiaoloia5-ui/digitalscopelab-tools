@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/generate-sitemap.mjs",
+    "build": "vite build && node scripts/generate-sitemap.mjs && node scripts/generate-manifest.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format:check": "prettier --check .",
